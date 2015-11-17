@@ -27,6 +27,12 @@ It looks like this:
 
 ## Using Low Level python API
 
+It looks like this:
+```python
+ tables = provider.get_type_tables("/test/test_vars")
+ for table in tables:
+     print(table.name)
+```
 
 **Procs:**
 
