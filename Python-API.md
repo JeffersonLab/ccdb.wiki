@@ -12,7 +12,9 @@ Since ccdb command is actually written in python, there are at least 2 ways to i
 
 It looks like this:
 
+```python
     context.process_command_line("mkdir /test/testable2 x y z #Some comment")
+```
 
 **Procs:**
 
