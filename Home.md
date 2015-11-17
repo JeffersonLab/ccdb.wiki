@@ -1,6 +1,6 @@
 Welcome to the ccdb wiki!
 
-![ccdb tasks](images/ccdb_tasks.png)
+[[images/ccdb_tasks.png]]
 
 The data class model, where you can find classes for tables or directories, is located in:  
 [$CCDB_HOME/python/ccdb/model.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/model.py)
