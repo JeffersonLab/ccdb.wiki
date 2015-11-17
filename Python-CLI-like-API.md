@@ -5,7 +5,7 @@ One can use CCDB directly from python using ConsoleContext class.
 1. Add ```$CCDB_HOME/python``` to your PYTHONPATH. PYTHONPATH is automatically adjusted when environment.bash CCDB script is sourced. But one can add manually like:
 
 ```bash
-extern PYTHONPATH="$CCDB_HOME/python":"$PYTHONPATH"
+export PYTHONPATH="$CCDB_HOME/python":"$PYTHONPATH"
 ```
 
 
