@@ -54,6 +54,6 @@ context.process_command_line("mkdir /test/testable2 x y z #Some comment")
 ```
 
 
-Please look at
-$CCDB_HOME/python/tests/test_console_context.py
+Please look at  
+[$CCDB_HOME/python/tests/test_console_context.py](https://github.com/JeffersonLab/ccdb/blob/master/python/tests/test_console_context.py)  
 There are a lot of examples of how to use console_context class
