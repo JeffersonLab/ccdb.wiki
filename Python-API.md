@@ -38,7 +38,7 @@ It looks like this:
 
 * Full access to CCDB data through python
 * Working with python objects
-* SQLAlchemy querries to DB is possible
+* SQLAlchemy querries to DB are possible
 
 
 **Cons:**
