@@ -7,7 +7,6 @@ Low level python API allows one to works with CCDB entities through python objec
     print(directory.name)           # Name of this directory
     print(directory.path)           # Full path
 
-    # directory is SQLAlchemy object, so you can get to its directories right through it
     for table in directory.type_tables:
         print(table.path)
         print(" ".join([column.name for column in table.columns]))
