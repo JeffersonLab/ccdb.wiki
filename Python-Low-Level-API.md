@@ -17,6 +17,10 @@ Low level python API allows one to works with CCDB entities through python objec
 The main readout example file can be found at:  
 [$CCDB_HOME/python/example_llapi_readout.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_readout.py)
 
+Some example of how to add data is here:
+[$CCDB_HOME/python/example_llapi_add_custom_data.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_add_custom_data.py)
+
+
 The data model (where you can see class fields and read comments) is at
 [$CCDB_HOME/python/ccdb/model.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/model.py)
 
