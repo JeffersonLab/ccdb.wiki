@@ -14,13 +14,17 @@ Low level python API allows one to works with CCDB entities through python objec
     table = provider.get_type_table("/test/test_vars/test_table2")
 ```
 
+## Examples
 The main readout example file can be found at:  
 [$CCDB_HOME/python/example_llapi_readout.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_readout.py)
 
-Some example of how to add data is here:
+Some example of how to add data is here:  
 [$CCDB_HOME/python/example_llapi_add_custom_data.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_add_custom_data.py)
 
+More examples (or like examples) could be seen in unit tests. Modification and deletion is ther. Please see:  
+[$CCDB_HOME/python/tests/provider_fixture.py](https://github.com/JeffersonLab/ccdb/blob/master/python/tests/provider_fixture.py)
 
+## Classes and functions
 The data model (where you can see class fields and read comments) is at
 [$CCDB_HOME/python/ccdb/model.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/model.py)
 
