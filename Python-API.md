@@ -18,7 +18,7 @@ The code looks like this:
 
 This python API is what actually under the hood of 'ccdb' command. 
 
-Why to use it? - If you ever wanted to create ccdb CLI commands programmatically and run them using *subprocess*... Then you can just skip subprocess useing this API directly. 
+Why to use it? - If you ever wanted to create ccdb CLI commands programmatically and run them using *subprocess*... Then you can just skip subprocess using this API directly. 
 
 **Procs:**
 
