@@ -7,7 +7,7 @@
 7. [Python API](Python-API)
 ...* [Python CLI-like API](Python-CLI-like-API)
 ...* [Python Low Level API](Python-Low-Level-API)
-8. Examples
+7. Examples
 ..* User
 ..* Calibrator 
 9. Future work
