@@ -38,7 +38,9 @@ The code looks like this:
      print(table.name)
 ```
 
-It is called "Low-level" to highlight that it becomes possible to screw up data using this API. Why to use it?- you work with python objects that represent CCDB structure. You can iterate them, go from one to another, etc. You can add custom data here, massively change or delete data, etc. Still, if you just readout data, you can't screw up anything.
+It is called "Low-level" to highlight that it becomes possible to screw up data using this API. Still, if you just read data, you can't screw up anything.
+
+Why to use it? - You work directly with python objects that represent CCDB structure. You can iterate them, go from one to another through hierarchy, etc. Also you can add custom data here, massively change or delete data, etc. 
 
 **Procs:**
 
