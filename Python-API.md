@@ -16,7 +16,9 @@ The code looks like this:
     context.process_command_line("mkdir /test/testable2 x y z #Some comment")
 ```
 
-This python API is what actually under the hood of 'ccdb' command. Why to use it? - If you wanted to create ccdb CLI commands programmatically and run them using *subprocess*... Then you just don't need subprocess, use this API directly instead. 
+This python API is what actually under the hood of 'ccdb' command. 
+
+Why to use it? - If you ever wanted to create ccdb CLI commands programmatically and run them using *subprocess*... Then you can just skip subprocess useing this API directly. 
 
 **Procs:**
 
