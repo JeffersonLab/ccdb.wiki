@@ -47,4 +47,8 @@ It looks like this:
 * One can screw up data layout especially on delete operations (so please, follow instructions and examples, make backups!)
 
 
+-----
+
+Read next:
+[CLI-like API](Python-CLI-like-API) | [Low Level API](Python-Low-Level-API)
 
