@@ -22,7 +22,7 @@ Why to use it? - If you ever wanted to create ccdb CLI commands programmatically
 
 **Procs:**
 
-* As simple as ccdb command but you get exceptions and don't have to use syscall
+* Almost the same as ccdb CLI. You get exceptions and don't have to use subprocess
 * Documentation from ccdb command works here too
 * It is safe as ccdb command
 
