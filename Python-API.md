@@ -1,11 +1,11 @@
 #Python API
 
-Since ccdb command is actually written in python, there are at least 2 ways to interact with CCDB using python. 
+CCDB CLI is actually written in python, thus there are at least 2 ways to interact with CCDB using python. 
 
 
-1. Using functions that very resembles 'ccdb' command
+1. Using CLI-like API. Which resembles using 'ccdb' command
 
-2. Using so called low level python API
+2. Using so called low-level API. 
 
 
 ## Using 'ccdb' command like functions:
