@@ -19,12 +19,11 @@ CCDB C++ library consists of separate levels (see fig. \ref{pic:cpp_api_levels})
    functionality to get constants. It automates connections number,
    multi-threading, data source selection, etc.
 
-* **JANA API** - There is a JANA API on top of Users C++ API. This
-      level integrates CCDB and JANA framework.
+* **JANA API** - This level integrates CCDB and [JANA framework](https://www.jlab.org/JANA/about.php). JANA API is shipped with JANA framework now. It is based Users C++ API. 
 
 * **Under the hood API** - This level considered to be internal
    and could be interesting only in terms further development of CCDB.
-   Regular users should not use any classes from this level
+   Regular users should not use classes from this level
        
     Low level API is subject to change for better CCDB performance
     and stability. The changes are done without any
