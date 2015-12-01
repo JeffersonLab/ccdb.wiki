@@ -2,8 +2,8 @@
 2. Getting started
 3. Design logic
 4. CCDB command line interface (CLI)
-5. C++ API
-6. JANA API
+5. [C++ API](C---Overview)
+5. JANA API
 7. [Python API](Python-API)
     * [CLI-like API](Python-CLI-like-API)
     * [Low Level API](Python-Low-Level-API)
