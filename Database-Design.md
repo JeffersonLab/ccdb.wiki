@@ -13,6 +13,8 @@ meaning is relevant for this database discussion. The time that the
 data was taken is irrelevant. In this sense data may be "calibrated"
 (have constants assigned) even before they are taken.
 
+Reconstruction programs will want to fetch constants from the database by specifying the relevant run, and the type of constants needed. The programs will expect the constants themselves and perhaps some meta-data to guide parsing of the returned data.
+
 The central table is created as a join of the assignments, runRanges,
 constantSets, typeTables, and variation tables. As such, the
 following table can be formed unambiguously for each row of the
