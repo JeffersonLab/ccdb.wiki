@@ -13,18 +13,17 @@ meaning is relevant for this database discussion. The time that the
 data was taken is irrelevant. In this sense data may be "calibrated"
 (have constants assigned) even before they are taken.
 
-The central table is created as a join of the constCorr, runRange,
-constantSet, constantType, and variation tables. As such, the
+The central table is created as a join of the assignments, runRanges,
+constantSets, typeTables, and variation tables. As such, the
 following table can be formed unambiguously for each row of the
-constCorr table:
-\begin{verbatim}
-constantType.id
-runRange.runMin
-runRange.runMax
-constSet.array
-\end{verbatim}
-where constantType.id is the primary index of the constantType
-table. For a given constantType.id, there is an run range of
+assignment table:
+
+    typeTables.id
+    runRanges.runMin
+    runRanges.runMax
+    assignment.constantSetId
+
+For a given constantType.id, there is an run range of
 applicability and an associated set of constants. This minimal set of
 tables would suffice, but has several disadvantages. Only one set of
 calibration constants for a given run can exist at one time. The
