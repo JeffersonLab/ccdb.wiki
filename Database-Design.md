@@ -1,6 +1,4 @@
-THIS PAGE UNDER CONSTRUCTION
-
-The database tables express objects and relations among components in
+The [database tables](Database Schema) express objects and relations among components in
 the problem space being addressed: that of developing, applying, and
 modifying calibration constants for the various detector components.
 
@@ -39,7 +37,7 @@ For the next step we add the time of constant set assignment:
     assignment.constantSetId
     assignment.created
 
-Now with the addtion of the assignment time (assignment.created) the run range data can specify overlapping ranges. In case of
+Now with the addition of the assignment time (assignment.created) the run range data can specify overlapping ranges. In case of
 overlap the constants that go with the most recent time are taken. If
 we also never delete old assignments, this practice also
 provides a history mechanism: constant set assignments that were valid
@@ -47,44 +45,20 @@ at any given time can be reproduced by only accepting rows that
 existed before that time. In this way the state of the table at
 previous times is preserved and can be accessed.
 
-======got to here======
-
 Finally, we add another column marking a variation of the assignments:
-\begin{verbatim}
-constantType.id
-runRange.runMin
-runRange.runMax
-constSet.array
-constantCorr.time
-variation.id
-\end{verbatim}
+
+    directories.name
+    typeTables.name
+    runRanges.runMin
+    runRanges.runMax
+    assignment.constantSetId
+    assignment.created
+    variations.id
+
 Now constants sets are assigned only for particular variations, where
 the variations are in an hierarchy expressed in the variations
-table. It is anticipated that each variation will only deal with a
+table. Each variation will typically only deal with a
 relatively small number of constant set assignments. If runs or
 constant types are requested of a variation that are not assigned
 within that variation, then the parent variation is queried,
 recursively, until a valid constant set assignment is found.
-
-\subsection{How to get constTypeId}
-
-The constType.id is the primary key for the constType table. When the
-user requests a particular set of constants, the request will specify
-the type of constants required, with the type specification coming in
-the form a full "path" specifying the name(s) of one or more nested
-directories as well as the name of the constant type, much like a file
-in a directory hierarchy. By using the directory table the record for
-a particular constant type can be found and thus constType.id can be
-retrieved.  Footnote: in practice a join will be used that uses
-constType.id only implicitly, but this discussion illustrates the
-concept.
-
-\subsection{Event Ranges}
-
-If event-level assignment of constants (see Sec.\ \ref{sec:Indexing}) is
-necessary. Then the eventRange table is used. An assignment of
-constats on the event level is indicated by constSetId = NULL in the
-assignment table. In that case the assignment is done by consulting
-the join of the eventRange and constType table. If no suitable event
-range is found, then the event range assignment for eventMin =
-eventMax = 0 is used. Note that the same history mechanism used for run range assignments works in the event range case as well.
