@@ -22,30 +22,32 @@ following table can be formed unambiguously for each row of the assignment table
     runRanges.runMax
     assignment.constantSetId
     
-For a given constantType.id, there is an run range of
-applicability and an associated set of constants. This minimal set of
-tables would suffice, but has several disadvantages. Only one set of
-calibration constants for a given run can exist at one time. The
+For a given type of constant set, specified by directory (directories.name) and type name (typeTables.name), there is an run range of
+applicability (runRganges.runMin and runMax) and an associated set of constants (specified by primary key, asignment.constantSetId). This minimal table would suffice for this application, but it has several disadvantages. Only one set of
+calibration constants for a given run can exist at one time, alternate versions are not supported. The
 changes made to the constants are lost and thus reconstruction done in
 the past with old constants cannot be reproduced. The run ranges must
 be non-overlapping or ambiguities about which constants should be
 supplied would arise.
 
 For the next step we add the time of constant set assignment:
-\begin{verbatim}
-constantType.id
-runRange.runMin
-runRange.runMax
-constSet.array
-constantCorr.time
-\end{verbatim}
-Now the run range data can specify overlapping ranges. In case of
+
+    directories.name
+    typeTables.name
+    runRanges.runMin
+    runRanges.runMax
+    assignment.constantSetId
+    assignment.created
+
+Now with the addtion of the assignment time (assignment.created) the run range data can specify overlapping ranges. In case of
 overlap the constants that go with the most recent time are taken. If
-we also never delete old constant assignments, this practice also
+we also never delete old assignments, this practice also
 provides a history mechanism: constant set assignments that were valid
 at any given time can be reproduced by only accepting rows that
 existed before that time. In this way the state of the table at
 previous times is preserved and can be accessed.
+
+======got to here======
 
 Finally, we add another column marking a variation of the assignments:
 \begin{verbatim}
