@@ -21,6 +21,9 @@ The main readout example file can be found at:
 Some example of how to add data is here:  
 [$CCDB_HOME/python/example_llapi_add_custom_data.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_add_custom_data.py)
 
+Example how to manage variations (create, read, update, delete). 
+[$CCDB_HOME/python/example_llapi_variations.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_variations.py)
+
 More examples (or like examples) could be seen in unit tests. Modification and deletion is ther. Please see:  
 [$CCDB_HOME/python/tests/provider_fixture.py](https://github.com/JeffersonLab/ccdb/blob/master/python/tests/provider_fixture.py)
 
