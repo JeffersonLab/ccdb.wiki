@@ -1,6 +1,6 @@
 1. [Introduction](Introduction)
 2. Getting started
-3. Design logic
+3. [Conceptual Design](Conceptual Design)
 4. CCDB command line interface (CLI)
 5. [C++ API](C---Overview)
 5. JANA API
