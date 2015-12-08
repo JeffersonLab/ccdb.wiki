@@ -1,5 +1,5 @@
 # Low Level Python API
-Low level python API allows one to works with CCDB entities through python objects. So the code looks like this:  
+Low level python API allows one to work with CCDB using python objects. So the code looks like this:  
 
 ```python
  # read directory
