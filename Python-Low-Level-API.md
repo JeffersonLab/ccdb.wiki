@@ -2,16 +2,17 @@
 Low level python API allows one to work with CCDB using python objects. So the code looks like this:  
 
 ```python
- # read directory
+    # read directory
     directory = provider.get_directory("/test/test_vars")
-    print(directory.name)           # Name of this directory
-    print(directory.path)           # Full path
+    print directory.name           # Name of this directory
+    print directory.path           # Full path
 
     for table in directory.type_tables:
-        print(table.path)
-        print(" ".join([column.name for column in table.columns]))
+        print table.path
+        print " ".join([column.name for column in table.columns])
     
     table = provider.get_type_table("/test/test_vars/test_table2")
+    #...
 ```
 
 ## Examples
