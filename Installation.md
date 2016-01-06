@@ -25,7 +25,7 @@ Environment
 
 One must have CCDB_HOME variable pointing to the root of CCDB package.
 
-### Automatic environment setup
+#### Automatic environment setup
 
 You can run script located at root of CCDB:
 
@@ -35,7 +35,7 @@ You can run script located at root of CCDB:
 
 The script determines it's path and setups all paths to run and link ccdb.
 
-###Manual environment setup
+#### Manual environment setup
 
 CODE FOR .bashrc:
 
