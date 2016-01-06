@@ -1,7 +1,19 @@
+[Environment](#environment)
 
 ##Overview
 
-[Environment](#environment)
+CCDB consist of several packages having API-s for different languages. Probably, one doesn't need every CCDB feature installed. 
+
+```ccdb``` command is written in pure python. So to manage data with ```ccdb``` command one needs just to get ccdb source and setup environment. In this case the whole installation may look like this:
+
+```bash
+git clone git@github.com:JeffersonLab/ccdb.git ccdb
+source ccdb/environment.bash
+
+#That is it! Check it works
+ccdb -i
+```
+
 
 
 Environment
@@ -42,29 +54,21 @@ Make C++ API
  Since MySql is supposed to be a main central database, MySQL+SQLite is used by default. 
  However compiling SQLite only version, doesn't require any dependencies except pthread.
  
- 1. To compile CCDB by default:
+1. To compile CCDB by default:
 
 ```bash
-
     cd $CCDB_HOME
     scons
 ```    
-    
- 2. To compile CCDB with no MySQL dependencies and SQLite support only
+
+
+2. To compile CCDB with no MySQL dependencies and SQLite support only
 
 ```bash
+    cd $CCDB_HOME
+    scons with-mysql=false
+```
 
-    cd $CCDB_HOME
-    scons mysql=no
-```
-    
- 3. To compile with clang, one can use 'clang=yes' flag
- 
-```bash
-    cd $CCDB_HOME
-    scons clang=yes
-```
- 
 
 MySQL
 =====
