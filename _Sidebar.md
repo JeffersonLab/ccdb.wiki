@@ -1,5 +1,6 @@
 1. [Introduction](Introduction)
 2. Getting started
+    * [Installation](Installation)
 3. [Conceptual Design](Conceptual Design)
 4. CCDB command line interface (CLI)
 5. [C++ API](C---Overview)
