@@ -1,5 +1,5 @@
 * [Environment](#environment)
-* [C++ API](#c++-api)
+* [C++ API](#c-api)
 * [MySQL](#mysql)
 * [Test the installation](#test-the-installation)
 * [Distribution specific](#distribution-specific)
