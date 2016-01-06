@@ -107,9 +107,8 @@ mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
 ```
 
  Adjust mysql configuration *max_allowed_packet* for bigger value i.e 32M in order
- to be able to get large data tables from the CCDB, set   
-```max_allowed_packet=32M```  
-  to [mysqld] section of /etc/my.cnf
+to be able to get large data tables from the CCDB, set <br/>```max_allowed_packet=32M```<br/>
+to [mysqld] section of /etc/my.cnf
   
   if you don't have /etc/my.cnf in your system yet, create one and add [mysqld] in the 
   beginning.
