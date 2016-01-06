@@ -1,7 +1,7 @@
 
 ##Overview
 
-[Environment](#Environment)
+[Environment](#environment)
 
 
 Environment
@@ -32,7 +32,7 @@ CODE FOR .bashrc:
 
 
 Make C++ API
-============
+------------
 
  make ccdb library for your system. 
  There two options of building CCDB:
