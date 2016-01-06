@@ -1,10 +1,15 @@
-[Environment](#environment)
+* [Environment](#environment)
+* [C++ API](#c++-api)
+* [MySQL](#mysql)
+* [Test the installation](#test-the-installation)
+* [Distribution specific](#distribution-specific)
+
 
 ##Overview
 
-CCDB consist of several packages having API-s for different languages. Probably, one doesn't need every CCDB feature installed. 
+CCDB consist of several packages, which provide API-s for different languages. Usually one doesn't need every CCDB feature installed. 
 
-```ccdb``` command is written in pure python. So to manage data with ```ccdb``` command one needs just to get ccdb source and setup environment. In this case the whole installation may look like this:
+```ccdb``` command, which is a main tool for CCDB introspection and management, is written in pure python. To use ```ccdb``` command one just has to get ccdb sources and setup environment. In this case the whole installation may look like this:
 
 ```bash
 git clone git@github.com:JeffersonLab/ccdb.git ccdb
@@ -14,22 +19,23 @@ source ccdb/environment.bash
 ccdb -i
 ```
 
-
-
 Environment
-===========
+-----------
 
-One must have CCDB_HOME variable pointitng to the root of CCDB package. 
+
+One must have CCDB_HOME variable pointing to the root of CCDB package.
+
+### Automatic environment setup
+
 You can run script located at root of CCDB:
 
 ```bash
-
      source environment.bash
 ```
 
-The script will determine it's path and set all needed directories to run and link ccdb.
+The script determines it's path and setups all paths to run and link ccdb.
 
-Or you can setup environment manually
+###Manual environment setup
 
 CODE FOR .bashrc:
 
@@ -43,16 +49,16 @@ CODE FOR .bashrc:
 ```
 
 
-Make C++ API
-------------
+C++ API
+-------
 
- make ccdb library for your system. 
- There two options of building CCDB:
- 1. With SQLite and MySQL support (default)
- 2. With SQLite support only. 
+The C++ API is provided as ccdb library. 
  
- Since MySql is supposed to be a main central database, MySQL+SQLite is used by default. 
- However compiling SQLite only version, doesn't require any dependencies except pthread.
+There two options of building CCDB:
+1. With SQLite and MySQL support (default)
+2. With SQLite support only. 
+ 
+Since MySql is supposed to be a main central database, MySQL+SQLite is used by default. However compiling SQLite only version doesn't require any dependencies except pthread.
  
 1. To compile CCDB by default:
 
@@ -71,12 +77,12 @@ Make C++ API
 
 
 MySQL
-=====
+-----
  
  (!) SKIP this step if you are NOT going to install and develop MySQL CCDB 
      database on Your computer. 
     
- (!) One should definately skip this step if one compiled CCDB with only SQLite support
+ (!) One should definitely skip this step if CCDB is compiled without MySQL support
  
 
  If You would like to install database on the local machine, you need to create
@@ -85,8 +91,7 @@ MySQL
  MySQL-Workbench project with mysql schema is located in the same directory. 
 
 ```
-
-      mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
+mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
 ```
  
  By default CCDB tries to connect by using 'ccdb_user' user name with no password 
@@ -103,7 +108,7 @@ MySQL
 
  Adjust mysql configuration *max_allowed_packet* for bigger value i.e 32M in order
  to be able to get large data tables from the CCDB, set   
-   max_allowed_packet=32M 
+   ```max_allowed_packet=32M```   
   to [mysqld] section of /etc/my.cnf
   
   if you don't have /etc/my.cnf in your system yet, create one and add [mysqld] in the 
@@ -111,8 +116,9 @@ MySQL
 
 
 	 
-Test installation
-=================
+Test the installation
+---------------------
+
  To test the CCDB installed correctly one might run CCDB unit tests
 
 ```
@@ -142,8 +148,11 @@ Instructions of building website is in $CCDB_HOME/web/install.txt
 
 
 
-Fedora dependencies
-===================
+
+Distribution specific
+---------------------
+
+### Fedora
 
 The packages needed to compile CCDB for Fedora:
 (Tested on Fedora 14, Fedora 15, RHEL 6)
@@ -159,8 +168,8 @@ If you haven't configured mysql server:
      mysqladmin -u root -h password 'your-password'
 ```
 
-Ubuntu dependencies
-===================
+
+### Ubuntu
 
 The packages needed to compile CCDB for Ubuntu:
 (tested on ubuntu 11.10, mint 12)
