@@ -1,3 +1,4 @@
+* [Overview](#overview)
 * [Environment](#environment)
 * [C++ API](#c-api)
 * [MySQL](#mysql)
@@ -19,6 +20,19 @@ source ccdb/environment.bash
 ccdb -i
 ```
 
+C++ API is built by running ```scons``` (No ```scons install``` for CCDB). To build C++ API with SQLite only run:
+```
+scons with-mysql=false
+```
+
+Python API is ready right away. ```environment.bash``` adds appropriate PYTHONPATH. 
+
+Java API comes ready without compiling. One needs to add ccdb.jar that is in ```java``` directory. 
+
+Below chapters describes all this in details. 
+
+
+<br><br>
 Environment
 -----------
 
@@ -49,6 +63,7 @@ CODE FOR .bashrc:
 ```
 
 
+<br><br>
 C++ API
 -------
 
@@ -76,6 +91,7 @@ Since MySql is supposed to be a main central database, MySQL+SQLite is used by d
 ```
 
 
+<br><br>
 MySQL
 -----
  
@@ -114,7 +130,7 @@ to [mysqld] section of /etc/my.cnf
   beginning.
 
 
-	 
+<br><br> 
 Test the installation
 ---------------------
 
@@ -147,7 +163,7 @@ Instructions of building website is in $CCDB_HOME/web/install.txt
 
 
 
-
+<br><br>
 Distribution specific
 ---------------------
 
