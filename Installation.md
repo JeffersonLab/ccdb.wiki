@@ -1,4 +1,4 @@
-* [Overview](#overview)
+* [Quick start](#quick-start)
 * [Environment](#environment)
 * [C++ API](#c-api)
 * [MySQL](#mysql)
@@ -6,7 +6,7 @@
 * [Distribution specific](#distribution-specific)
 
 
-##Overview
+##Quick start
 
 CCDB consist of several packages, which provide API-s for different languages. Usually one doesn't need every CCDB feature installed. 
 
