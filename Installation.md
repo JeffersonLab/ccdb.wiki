@@ -20,14 +20,12 @@ source ccdb/environment.bash
 ccdb -i
 ```
 
-```environment.bash``` script helps to set environment automatically. 
+Where ```environment.bash``` script helps to set environment automatically. It also adds CCDB to LD_LIBRARY_PATH and PYTHONPATH to help using C++ and Python APIs. 
 
-
-* C++ API is built by running ```scons``` (no ```scons install``` for CCDB). Add ```with-mysql=false``` to scons to build C++ API with SQLite support only. ```environment.bash``` script adds apropriate LD_LIBRARY_PATH for CCDB.
-
-* Python API is ready right away. ```environment.bash``` adds appropriate PYTHONPATH. 
-
-* Java API comes ready without compiling. One needs to add ccdb.jar that is in ```java``` directory. 
+**APIs:**
+* C++ API is built by running ```scons``` (no ```scons install``` for CCDB). Add ```with-mysql=false``` to scons to build C++ API with SQLite support only
+* Python API is ready right away
+* Java API comes ready without compiling. One needs to add ccdb.jar that is in ```java``` directory
 
 Below chapters describe this in details. 
 
