@@ -20,16 +20,14 @@ source ccdb/environment.bash
 ccdb -i
 ```
 
-C++ API is built by running ```scons``` (No ```scons install``` for CCDB). To build C++ API with SQLite only run:
-```
-scons with-mysql=false
-```
+C++ API is built by running ```scons``` (no ```scons install``` for CCDB). Add ```with-mysql=false``` to build C++ API with SQLite support only. ```environment.bash``` script adds apropriate LD_LIBRARY_PATH for CCDB.
+
 
 Python API is ready right away. ```environment.bash``` adds appropriate PYTHONPATH. 
 
 Java API comes ready without compiling. One needs to add ccdb.jar that is in ```java``` directory. 
 
-Below chapters describes all this in details. 
+Below chapters describe this in details. 
 
 
 <br><br>
