@@ -8,19 +8,21 @@
 
 ##Quick start
 
-CCDB consist of several packages, which provide API-s for different languages. Usually one doesn't need every CCDB feature installed. 
+CCDB consist of several packages, which provide APIs for different languages. Usually one doesn't need every CCDB feature installed. 
 
-```ccdb``` command, a main tool for CCDB management, is written in pure python. To use ```ccdb``` command one just has to get ccdb sources and setup environment. In this case the whole installation may look like this:
+The ```ccdb``` command starts the main tool for CCDB management. It is written in pure python. To use the ```ccdb``` command, you have to get the ccdb source code and setup your environment. Installation looks like this:
 
 ```bash
 git clone git@github.com:JeffersonLab/ccdb.git ccdb
 source ccdb/environment.bash
 
-#That is it! Check it works
+#That is it! Check that it works
 ccdb -i
 ```
 
-Where ```environment.bash``` script automatically sets ***CCDB_HOME*** environment variable and adds CCDB to PATH, LD_LIBRARY_PATH and PYTHONPATH and others to help using C++, Python APIs. 
+Here the ```environment.bash``` script sets the ***CCDB_HOME*** environment variable and adds appropriate CCDB-related directories to PATH, LD_LIBRARY_PATH and PYTHONPATH enabling use of the C++ and Python APIs. 
+
+<!--- got to here --->
 
 To build **APIs:**
 * C++ API is built by running ```$CCDB_HOME/scons``` (no ```scons install``` for CCDB). Adding flag ```with-mysql=false``` makes scons to build C++ API with SQLite support only.
