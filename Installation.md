@@ -16,38 +16,35 @@ The ```ccdb``` command starts the main tool for CCDB management. It is written i
 git clone git@github.com:JeffersonLab/ccdb.git ccdb
 source ccdb/environment.bash
 
-#That is it! Check that it works
+#That's it! Check that it works
 ccdb -i
 ```
 
-Here the ```environment.bash``` script sets the ***CCDB_HOME*** environment variable and adds appropriate CCDB-related directories to PATH, LD_LIBRARY_PATH and PYTHONPATH enabling use of the C++ and Python APIs. 
-
-<!--- got to here --->
+Here the ```environment.bash``` script sets the ***CCDB_HOME*** environment variable and adds appropriate CCDB-related directories to ***PATH***, ***LD_LIBRARY_PATH***, and ***PYTHONPATH*** to help with use of the C++ and Python APIs. 
 
 To build **APIs:**
-* C++ API is built by running ```$CCDB_HOME/scons``` (no ```scons install``` for CCDB). Adding flag ```with-mysql=false``` makes scons to build C++ API with SQLite support only.
-* Python API is ready right away
-* Java API comes ready without compiling. One needs to add ccdb.jar that is in ```java``` directory
+* The C++ API is built by running ```$CCDB_HOME/scons``` (not ```scons install```). Adding the flag ```with-mysql=false``` makes scons build the C++ API with SQLite support only.
+* The Python API is ready right away.
+* The Java API ready to use without compilation. One needs to add the ccdb.jar file that is in ```java``` directory.
 
-Below chapters describe all above in details. 
-
+The following chapters describe the details. 
 
 <br><br>
 Environment
 -----------
 
 
-One must have CCDB_HOME variable pointing to the root of CCDB package.
+One must have the CCDB_HOME variable pointing to the root directory of the CCDB package.
 
 #### Automatic environment setup
 
-You can run script located at root of CCDB:
+You can run the script located in the root directory of CCDB:
 
 ```bash
      source environment.bash
 ```
 
-The script determines it's path and setups all paths to run and link ccdb.
+The script determines its own path and sets up all path variables to run and link the ccdb.
 
 #### Manual environment setup
 
@@ -62,20 +59,19 @@ CODE FOR .bashrc:
     export PATH="$CCDB_HOME/bin":$
 ```
 
-
 <br><br>
 C++ API
 -------
 
-The C++ API is provided as ccdb library. 
+The C++ API is provided by the ccdb library. 
  
-There two options of building CCDB:
+There two configurations to choose from when building CCDB:
 1. With SQLite and MySQL support (default)
 2. With SQLite support only. 
  
-Since MySql is supposed to be a main central database, MySQL+SQLite is used by default. However compiling SQLite only version doesn't require any dependencies except pthread.
+MySQL, a fully-functional database system, was envisioned in the original design, and MySQL+SQLite is used by default. The SQLite-only version has the advantage that it does not depend on any other software packages with the exception of pthread.
  
-1. To compile CCDB by default:
+1. To compile CCDB with the default configuration:
 
 ```bash
     cd $CCDB_HOME
@@ -83,13 +79,13 @@ Since MySql is supposed to be a main central database, MySQL+SQLite is used by d
 ```    
 
 
-2. To compile CCDB with no MySQL dependencies and SQLite support only
+2. To compile CCDB with SQLite support only (no MySQL dependencies).
 
 ```bash
     cd $CCDB_HOME
     scons with-mysql=false
 ```
-
+<!--- got to here --->
 
 <br><br>
 MySQL
@@ -123,7 +119,7 @@ mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
 ```
 
  Adjust mysql configuration *max_allowed_packet* for bigger value i.e 32M in order
-to be able to get large data tables from the CCDB, set <br/>```max_allowed_packet=32M```<br/>
+to be able to get large data tables from CCDB, set <br/>```max_allowed_packet=32M```<br/>
 to [mysqld] section of /etc/my.cnf
   
   if you don't have /etc/my.cnf in your system yet, create one and add [mysqld] in the 
@@ -134,7 +130,7 @@ to [mysqld] section of /etc/my.cnf
 Test the installation
 ---------------------
 
- To test the CCDB installed correctly one might run CCDB unit tests
+ To test CCDB installed correctly one might run CCDB unit tests
 
 ```
      . $CCDB_HOME/bin/test_ccdb_lib
