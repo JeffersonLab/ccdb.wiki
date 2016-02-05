@@ -85,22 +85,15 @@ MySQL, a fully-functional database system, was envisioned in the original design
     cd $CCDB_HOME
     scons with-mysql=false
 ```
-<!--- got to here --->
 
 <br><br>
 MySQL
 -----
  
- (!) SKIP this step if you are NOT going to install and develop MySQL CCDB 
-     database on Your computer. 
-    
- (!) One should definitely skip this step if CCDB is compiled without MySQL support
- 
+ (!) SKIP this step if you are NOT going to install a MySQL-based CCDB database.
 
- If You would like to install database on the local machine, you need to create
- a database (by default it is ment to be called ccdb). 
- mysql script $CCDB_HOME/sql/ccdb.mysql.sql generates schema for you. 
- MySQL-Workbench project with mysql schema is located in the same directory. 
+ If you would like to install a MySQL database on the local machine, you need to create the database first. By default it is called ccdb. The SQL commands in $CCDB_HOME/sql/ccdb.mysql.sql will generate a schema for you. A MySQL-Workbench project with the correct MySQL schema, ccdb_eer_diagram.mwb, is located in the same directory.
+<!--- got to here --->
 
 ```
 mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
