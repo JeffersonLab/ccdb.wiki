@@ -43,17 +43,29 @@ and database validation of namepath objects.
 ```
 
 ### Tables (Type tables)
-The concept of data is represented in CCDB by tables. Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. Table consists of columns and rows. Each column may have its own type and name (see later). CCDB uses term "Type table" for definition of the table. 
-
+The concept of data is represented in CCDB by tables. Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. CCDB uses term "Type table" for definition of the table. 
+Table consists of columns and rows. Each column may have its own type and name (see below). 
 [[images/target_position_naming.png]]
 
-In case of our example /target/position, the talk is about table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always "x", "y" and "z".
+In our example with target position, when one says "/target/position", the talk is about table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always 1 row of "x", "y", "z" columns.
 
+***Column names:***
+Columns may have or don't have names. 
 The ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
 identified by either name or position. For example, it may contain 3 values:
 "slope", "offset", and "exponent". By contrast, a set of constants with a
 namepath "/FDC/CathodeStrips/pedestals" may have 100 values identified simply
-as "0", "1", "2", "3", ...
+as 0, 1, 2, 3, ...
+***Column types:***
+Column may be of the next types:
+
+- int 
+- uint
+- long
+- ulong
+- bool
+- double
+- string
 
 
 
