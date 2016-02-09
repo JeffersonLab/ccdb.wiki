@@ -24,9 +24,9 @@ namepath.
 
 For example:
 ```
+/target/position
 /FDC/driftvelocity/timewalk_parameters
 /FDC/base_time_offset
-/target/position
 ```
 
 This allows implementors of individual detector systems to specify a
@@ -42,9 +42,12 @@ and database validation of namepath objects.
 /Some...thing/is wrong here!   #ERROR illegal symbols '...' and '!', spaces
 ```
 
-### Type tables
-CCDB 
-The data is defined by tables. While data values may change, "the shape" of the table is strictly defined by number of rows and columns. In case of our example /target/position, the talk is about table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always "x", "y" and "z".
+### Tables (Type tables)
+The concept of data is represented in CCDB by tables. Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. Table consists of columns and rows. Each column may have its own type and name (see later). CCDB uses term "Type table" for definition of the table. 
+
+[[images/target_position_naming.png]]
+
+In case of our example /target/position, the talk is about table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always "x", "y" and "z".
 
 The ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
 identified by either name or position. For example, it may contain 3 values:
@@ -58,4 +61,3 @@ as "0", "1", "2", "3", ...
 
 \end{verbatim}
 
-[[images/target_position_naming.png]]
