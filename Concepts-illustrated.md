@@ -50,11 +50,11 @@ and database validation of namepath objects.
 
 <br>
 ### Tables (Type tables)
-The concept of data is represented in CCDB by tables. Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. CCDB uses term "Type table" for definition of the table. 
+Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. Since a term "table" could be ambiguous. CCDB uses term "Type table" for definition of tables, and data set/constants set for the data related to the type table. 
 Table consists of columns and rows. Each column may have its own type and name (see below). 
 
 
-In our example with target position, name-path "/target/position" is a table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always 1 row of "x", "y", "z" columns.
+In our example with target position, name-path "/target/position" is a type table, defining that the data consists of 3 float columns and 1 row. Whatever the values of /target/position are, it is always 1 row of "x", "y", "z" columns.
 
 ***Column names:***
 Columns may have or don't have names. 
