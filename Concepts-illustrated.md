@@ -58,14 +58,18 @@ In our example with target position, name-path "/target/position" is a type tabl
 
 ***Column names:***
 Columns may have or don't have names. 
-The ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
-identified by either name or position. For example, it may contain 3 values:
-"slope", "offset", and "exponent". By contrast, a set of constants with a
+
+The "/target/position" example have 3 columns "x", "y", "z". Each could be also identified as 0, 1, 2.
+
+Another example, the ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
+"slope", "offset", and "exponent". 
+
+By contrast, a set of constants with a
 namepath "/FDC/CathodeStrips/pedestals" may have 100 values identified simply
 as 0, 1, 2, 3, ...
 
-***Column types:***
-Column may be one of the types: int, uint, long, ulong, bool, double, string
+***Column types:*** Column may be one of the types:  
+int, uint, long, ulong, bool, double, string
 
 
 <br>
