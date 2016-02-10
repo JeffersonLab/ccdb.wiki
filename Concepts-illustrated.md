@@ -1,7 +1,4 @@
 ##Introduction
-[[images/target_position_sample.png]]
-**The picture illustrates how data may vary depending on run range or time **
-
 Lets imagine we have some simple example of calibration data. Say, "target position" which is defined by 3 coordinates x, y, z (represented by float numbers). 
 
 In general, what is desired from calibration database, is that if user asks for "target position" (say, calling in C++):
@@ -12,11 +9,13 @@ He gets "the right data" in the current context
 ```cpp
 if (data["z"] > 30) ...
 ```
-"The current context" is the key words here, because the values of target position could be different for different runs. Values could change with time, if more precise calibrations are performed. 
+"The current context" is the key words here, because the values of target position could be different for different runs. Values could change with time, if more precise calibrations are performed. One may could have its own version of data. 
+
+[[images/target_position_sample.png]]
 
 Actually, the picture above shows ccdb data treating features:
 
-- Data may be different depending on run
+- Data depends on run number
 - History mechanism. CCDB gets the latest data by default, but one always can use earlier versions
 - Branching (or "variations"). Ability to create and work with alternative versions of the data
 
