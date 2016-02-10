@@ -9,7 +9,7 @@ He gets "the right data" in the current context
 ```cpp
 if (data["z"] > 30) ...
 ```
-"The current context" is the key words here, because the values of target position could be different for different runs. Values could change with time, if more precise calibrations are performed. One may could have its own version of data. 
+"The current context" is the key words here, because the values of target position could be different for different runs. Values could change with time, if more precise calibrations are performed. One may have its own version of data. 
 
 [[images/target_position_sample.png]]
 
