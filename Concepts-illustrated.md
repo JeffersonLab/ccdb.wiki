@@ -49,12 +49,13 @@ and database validation of namepath objects.
 /Some...thing/is wrong here!   #ERROR illegal symbols '...' and '!', spaces
 ```
 
+<br>
 ### Tables (Type tables)
 The concept of data is represented in CCDB by tables. Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. CCDB uses term "Type table" for definition of the table. 
 Table consists of columns and rows. Each column may have its own type and name (see below). 
 
 
-In our example with target position, when one says "/target/position", the talk is about table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always 1 row of "x", "y", "z" columns.
+In our example with target position, name-path "/target/position" is a table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always 1 row of "x", "y", "z" columns.
 
 ***Column names:***
 Columns may have or don't have names. 
@@ -68,8 +69,9 @@ as 0, 1, 2, 3, ...
 Column may be one of the types: int, uint, long, ulong, bool, double, string
 
 
+<br>
 ### Data and Assignments
-The table may have different sets of data. Each set of data have at least one "assignment" (or one could call it the header). It holds the information about data:
+The table may have different sets of data. Each set of data has at least one "assignment" (or one could call it the header). It holds the information about data:
 
 - ***run range*** - runs for which the data is valid
 - ***creation time*** - Creation time of the assignment. Used for the history feature
@@ -78,5 +80,7 @@ The table may have different sets of data. Each set of data have at least one "a
 
 One could say that assignment shows the context when the data "is correct". 
 
+A set of data can have several assignments. This allows to use the same database record with data for different run ranges. 
 
+[[images/target_position_assignments.png]]
 
