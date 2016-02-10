@@ -1,4 +1,6 @@
-
+##Introduction
+[[images/target_position_sample.png]]
+**The picture illustrates how data may vary depending on run range or time **
 
 Lets imagine we have some simple example of calibration data. Say, "target position" which is defined by 3 coordinates x, y, z (represented by float numbers). 
 
@@ -10,12 +12,17 @@ He gets "the right data" in the current context
 ```cpp
 if (data["z"] > 30) ...
 ```
-"The current context" is the key words here, because the values of target position could be different for different runs. Values could change with time, if more precise calibrations are performed. CCDB allows to have branching or variations of values (see chapter...). 
+"The current context" is the key words here, because the values of target position could be different for different runs. Values could change with time, if more precise calibrations are performed. 
 
- It is illustrated by the next picture:
+Actually, the picture above shows ccdb data treating features:
 
-[[images/target_position_sample.png]]
-**The picture illustrates how data may vary depending on run range or time **
+- Data may be different depending on run
+- History mechanism. CCDB gets the latest data by default, but one always can use earlier versions
+- Branching (or "variations"). Ability to create and work with alternative versions of the data
+
+
+## Terms and concepts
+[[images/target_position_naming.png]]
 
 ### Namepath
 The desired set of values is identified by name. The name string is unique
@@ -45,7 +52,7 @@ and database validation of namepath objects.
 ### Tables (Type tables)
 The concept of data is represented in CCDB by tables. Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. CCDB uses term "Type table" for definition of the table. 
 Table consists of columns and rows. Each column may have its own type and name (see below). 
-[[images/target_position_naming.png]]
+
 
 In our example with target position, when one says "/target/position", the talk is about table of 3 float columns and 1 row. Whatever the values of /target/position are, it is always 1 row of "x", "y", "z" columns.
 
@@ -56,20 +63,20 @@ identified by either name or position. For example, it may contain 3 values:
 "slope", "offset", and "exponent". By contrast, a set of constants with a
 namepath "/FDC/CathodeStrips/pedestals" may have 100 values identified simply
 as 0, 1, 2, 3, ...
+
 ***Column types:***
-Column may be of the next types:
-
-- int 
-- uint
-- long
-- ulong
-- bool
-- double
-- string
+Column may be one of the types: int, uint, long, ulong, bool, double, string
 
 
+### Data and Assignments
+The table may have different sets of data. Each set of data have at least one "assignment" (or one could call it the header). It holds the information about data:
+
+- ***run range*** - runs for which the data is valid
+- ***creation time*** - Creation time of the assignment. Used for the history feature
+- ***variation*** - Name of the variation. (variations description is further)
+- ***comment*** - Any useful comments about the data
+
+One could say that assignment shows the context when the data "is correct". 
 
 
-
-\end{verbatim}
 
