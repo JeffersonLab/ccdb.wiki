@@ -1,5 +1,5 @@
 ##Introduction
-Let's take a simple example of calibration data, say "target position," which is defined by 3 coordinates x, y, z, each represented by floating point number.
+Let's take a simple example of calibration data, say "target position," which is defined by three coordinates x, y, z, each represented by floating point number.
 
 Using C++ as an example language, if a user asks for "target position":
 ```cpp
@@ -9,7 +9,7 @@ the calibration database should provide the appropriate data in the current cont
 ```cpp
 if (data["z"] > 30) ...
 ```
-"The current context" is the phrase here, since the values of target position could be different for different runs. Values could change with time, for example, if more precise calibrations are performed. The user may also want to use a personal version of the data for exploring the effect of alternate settings.
+"The current context" is the key phrase here, since the values of target position could be different for different runs. Values could change with time, for example, if more precise calibrations are performed. The user may also want to use a personal version of the data for exploring the effect of alternate settings.
 
 [[images/target_position_sample.png]]
 
@@ -49,15 +49,15 @@ and database validation of namepath objects).
 
 <br>
 ### Tables (Type tables)
-Each namepath corresponds to a data table. While data values may change, "the shape" of the table never does. Note that the term "table" could ambiguous when discussing databases. CCDB uses the term "Type Table" for the definition of data tables, and "data set" or "constant set" for the data table itself. 
+Each namepath corresponds to a data table. While data values may change, "the shape" of the table never does. Note that the term "table" is ambiguous when discussing databases. CCDB uses the term "table type" for the definition of data tables (the shape), and "data set" or "constant set" for the data table itself. 
 Constant sets consist of rows and columns. Each column may have its own type and name (see below). 
 
-In our target position example, the namepath "/target/position" is a type table, defining data arranged in three float columns in one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
+In our target position example, the namepath "/target/position" is a table type, defining data arranged in three float columns in one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
 
 ***Column names:***
 Columns may have names, however column names are optional.
 
-The "/target/position" example has 3 columns named "x", "y", and "z". They could be also identified as "0", "1", "2" or "Larry", "Moe", "Curly.
+The "/target/position" example has 3 columns named "x", "y", and "z". They could be also identified as "0", "1", "2".
 
 As another example, the ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
 "slope", "offset", and "exponent". 
@@ -77,16 +77,15 @@ as "0", "1", "2", "3", ...
 
 <br>
 ### Data and Assignments
-Each type table may have multiple versions of the constant sets. Each constant set at least one "assignment". It holds the information the association of the constant set with a specific context:
+Each type table may have multiple versions of the constant sets. Each constant set has at least one "assignment". The assignment holds the information specifying the association of the constant set with a context:
 
 - ***run range*** - Runs for which the data is valid
-- ***creation time*** - Creation time of the assignment. Used for the history feature
+- ***creation time*** - Creation time of the assignment (used for the history feature)
 - ***variation*** - Name of the variation
 - ***comment*** - Any useful comments about the assignment
 
-One could say that assignment shows the context within which the data "is correct". 
+One could say that assignment shows the context within which the data "is correct."
 
 A particular constant set can have several assignments. This allows the use the same constants for different run ranges and helps avoid "update anomalies."
 
 [[images/target_position_assignments.png]]
-
