@@ -1,30 +1,29 @@
 ##Introduction
-Lets imagine we have some simple example of calibration data. Say, "target position" which is defined by 3 coordinates x, y, z (represented by float numbers). 
+Let's take a simple example of calibration data, say "target position," which is defined by 3 coordinates x, y, z, each represented by floating point number.
 
-In general, what is desired from calibration database, is that if user asks for "target position" (say, calling in C++):
+Using C++ as an example language, if a user asks for "target position":
 ```cpp
 auto data = calibration->GetCalib("/target/position");
 ```
-He gets "the right data" in the current context
+the calibration database should provide the appropriate data in the current context so it can be used:
 ```cpp
 if (data["z"] > 30) ...
 ```
-"The current context" is the key words here, because the values of target position could be different for different runs. Values could change with time, if more precise calibrations are performed. One may have its own version of data. 
+"The current context" is the phrase here, since the values of target position could be different for different runs. Values could change with time, for example, if more precise calibrations are performed. The user may also want to use a personal version of the data for exploring the effect of alternate settings.
 
 [[images/target_position_sample.png]]
 
-Actually, the picture above shows ccdb data treating features:
+The picture above illustrates features of CCDB that involve control of the context:
 
-- Data depends on run number
-- History mechanism. CCDB gets the latest data by default, but one always can use earlier versions
-- Branching (or "variations"). Ability to create and work with alternative versions of the data
-
+- The data returned depends on run number.
+- A history mechanism: by default CCDB honors the last assignment of data to a particular run, but one can always recover assignments made in the past.
+- Variations (equivalent to "branches" in version control systems): users have the ability to create and work with alternative versions of the data, varying the run assignments and/or the data itself.
 
 ## Terms and concepts
 [[images/target_position_naming.png]]
 
 ### Namepath
-The desired set of values is identified by name. The name string is unique
+The particular type of data (set of values) desired values is identified by the namepath. The namepath string is unique
 across all detector systems. Forward slash(/) is used to specify a hierarchical
 namepath.
 
@@ -36,54 +35,58 @@ For example:
 ```
 
 This allows implementors of individual detector systems to specify a
-hierarchy with as much or little depth as is needed given their complexity.
+hierarchy with as much or little depth as is needed, appropriate to the physical structure of their device.
 
 ***Namepath format:***
-Allowed symbols are a-z, A-Z, 0-9, '_' and '-'. There is no space or special symbols
-allowed in the namepath. Such considerations simplifies the console management
-and database validation of namepath objects.
+Allowed symbols are a-z, A-Z, 0-9, '_' and '-'. Spaces or other special symbols are not
+allowed in the namepath (this simplifies console management
+and database validation of namepath objects).
 
 ```
-/My-path/to/data_01            #Ok
-/Some...thing/is wrong here!   #ERROR illegal symbols '...' and '!', spaces
+/My-path/to/data_01            # OK
+/Some...thing/is wrong here!   # ERROR: illegal symbols '...', '!', and spaces.
 ```
 
 <br>
 ### Tables (Type tables)
-Each name-path corresponds to a table. While data values may change, "the shape" of the table is strictly defined. Since a term "table" could be ambiguous. CCDB uses term "Type table" for definition of tables, and data set/constants set for the data related to the type table. 
-Table consists of columns and rows. Each column may have its own type and name (see below). 
+Each namepath corresponds to a data table. While data values may change, "the shape" of the table never does. Note that the term "table" could ambiguous when discussing databases. CCDB uses the term "Type Table" for the definition of data tables, and "data set" or "constant set" for the data table itself. 
+Constant sets consist of rows and columns. Each column may have its own type and name (see below). 
 
-
-In our example with target position, name-path "/target/position" is a type table, defining that the data consists of 3 float columns and 1 row. Whatever the values of /target/position are, it is always 1 row of "x", "y", "z" columns.
+In our target position example, the namepath "/target/position" is a type table, defining data arranged in three float columns in one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
 
 ***Column names:***
-Columns may have or don't have names. 
+Columns may have names, however column names are optional.
 
-The "/target/position" example have 3 columns "x", "y", "z". Each could be also identified as 0, 1, 2.
+The "/target/position" example has 3 columns named "x", "y", and "z". They could be also identified as "0", "1", "2" or "Larry", "Moe", "Curly.
 
-Another example, the ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
+As another example, the ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
 "slope", "offset", and "exponent". 
 
 By contrast, a set of constants with a
 namepath "/FDC/CathodeStrips/pedestals" may have 100 values identified simply
-as 0, 1, 2, 3, ...
+as "0", "1", "2", "3", ...
 
-***Column types:*** Column may be one of the types:  
-int, uint, long, ulong, bool, double, string
-
+***Column types:*** Column types may be one of the following:  
+- int
+- uint
+- long
+- ulong
+- bool
+- double
+- string
 
 <br>
 ### Data and Assignments
-The table may have different sets of data. Each set of data has at least one "assignment" (or one could call it the header). It holds the information about data:
+Each type table may have multiple versions of the constant sets. Each constant set at least one "assignment". It holds the information the association of the constant set with a specific context:
 
-- ***run range*** - runs for which the data is valid
+- ***run range*** - Runs for which the data is valid
 - ***creation time*** - Creation time of the assignment. Used for the history feature
-- ***variation*** - Name of the variation. (variations description is further)
-- ***comment*** - Any useful comments about the data
+- ***variation*** - Name of the variation
+- ***comment*** - Any useful comments about the assignment
 
-One could say that assignment shows the context when the data "is correct". 
+One could say that assignment shows the context within which the data "is correct". 
 
-A set of data can have several assignments. This allows to use the same database record with data for different run ranges. 
+A particular constant set can have several assignments. This allows the use the same constants for different run ranges and helps avoid "update anomalies."
 
 [[images/target_position_assignments.png]]
 
