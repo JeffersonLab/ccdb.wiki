@@ -48,7 +48,7 @@ and database validation of namepath objects).
 ```
 
 <br>
-### Tables (Type tables)
+### Tables Types
 Each namepath corresponds to a data table. While data values may change, "the shape" of the table never does. Note that the term "table" is ambiguous when discussing databases. CCDB uses the term "table type" for the definition of data tables (the shape), and "data set" or "constant set" for the data table itself. 
 Constant sets consist of rows and columns. Each column may have its own type and name (see below). 
 
