@@ -1,6 +1,5 @@
 1. [Introduction](Introduction)
-2. Getting started
-    * [Installation](Installation)
+2. [Installation](Installation)
 3. [Conceptual Design](Conceptual Design)
     * [Concepts-illustrated](Concepts illustrated)
 4. CCDB command line interface (CLI)
