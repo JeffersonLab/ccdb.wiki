@@ -56,6 +56,16 @@ Why to use it? - You work directly with python objects that represent CCDB struc
 
 -----
 
+The data class model, where you can find classes for tables or directories, is located in:  
+[$CCDB_HOME/python/ccdb/model.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/model.py)
+
+And the core API functions are located in:  
+[$CCDB_HOME/python/ccdb/provider.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/provider.py)
+
+You can see more of... kind of examples of using the API at   
+[$CCDB_HOME/python/tests/provider_fixture.py](https://github.com/JeffersonLab/ccdb/blob/master/python/tests/provider_fixture.py)
+
+
 Read next:
 [CLI-like API](Python-CLI-like-API) | [Low Level API](Python-Low-Level-API)
 
