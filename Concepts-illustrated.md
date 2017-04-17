@@ -23,9 +23,7 @@ The picture above illustrates features of CCDB that involve control of the conte
 [[images/target_position_naming.png]]
 
 ### Namepath
-The particular type of data (set of values) desired values is identified by the namepath. The namepath string is unique
-across all detector systems. Forward slash(/) is used to specify a hierarchical
-namepath.
+Data is associated by the namepath. The namepath string is unique across all detector systems. Forward slash(/) is used to specify a hierarchical namepath.
 
 For example:
 ```
@@ -44,15 +42,22 @@ and database validation of namepath objects).
 
 ```
 /My-path/to/data_01            # OK
-/Some...thing/is wrong here!   # ERROR: illegal symbols '...', '!', and spaces.
+/Some...thing/is wrong here!   # ERROR: illegal symbols '...', '!' and spaces.
 ```
 
-<br>
-### Tables Types
-Each namepath corresponds to a data table. While data values may change, "the shape" of the table never does. Note that the term "table" is ambiguous when discussing databases. CCDB uses the term "table type" for the definition of data tables (the shape), and "data set" or "constant set" for the data table itself. 
-Constant sets consist of rows and columns. Each column may have its own type and name (see below). 
 
-In our target position example, the namepath "/target/position" is a table type, defining data arranged in three float columns in one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
+<br>  
+### Tables Types
+Each namepath corresponds to a "table type". The idea of table type is that while data values may change, "the shape" of the table never does. 
+
+
+> Note that the term "table" is ambiguous especially if topic is related to databases. CCDB uses the term "table type" for the definition of data (the shape), and "data set" or "constant set" for the data itself, i.g. values of table type.
+
+
+**Table type** - defines columns and a number of rows. Each column may have its own type and name (see below). 
+
+
+In our target position example, the namepath "/target/position" is a table type, defining data arranged in three float columns and one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
 
 ***Column names:***
 Columns may have names, however column names are optional.
@@ -64,7 +69,7 @@ As another example, the ```/FDC/driftvelocity/timewalk_parameters``` parameters 
 
 By contrast, a set of constants with a
 namepath "/FDC/CathodeStrips/pedestals" may have 100 values identified simply
-as "0", "1", "2", "3", ...
+as 0, 1, 2, 3, ...
 
 ***Column types:*** Column types may be one of the following:  
 - int
@@ -75,7 +80,8 @@ as "0", "1", "2", "3", ...
 - double
 - string
 
-<br>
+
+<br>  
 ### Data and Assignments
 Each type table may have multiple versions of the constant sets. Each constant set has at least one "assignment". The assignment holds the information specifying the association of the constant set with a context:
 
