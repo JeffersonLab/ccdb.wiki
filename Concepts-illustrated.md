@@ -44,9 +44,9 @@ and database validation of namepath objects).
 /My-path/to/data_01            # OK
 /Some...thing/is wrong here!   # ERROR: illegal symbols '...', '!' and spaces.
 ```
+<br>
 
 
-<br>  
 ### Tables Types
 Each namepath corresponds to a "table type". The idea of table type is that while data values may change, "the shape" of the table never does. 
 
@@ -79,9 +79,9 @@ as 0, 1, 2, 3, ...
 - bool
 - double
 - string
-
-
 <br>  
+
+
 ### Data and Assignments
 Each type table may have multiple versions of the constant sets. Each constant set has at least one "assignment". The assignment holds the information specifying the association of the constant set with a context:
 
