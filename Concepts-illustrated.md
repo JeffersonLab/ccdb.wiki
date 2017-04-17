@@ -51,16 +51,18 @@ and database validation of namepath objects).
 Each namepath corresponds to a "table type". **Table type** * - defines columns and a number of rows. The idea behind of "type table" is that while data values may change, "the shape" of the table never does. 
 
 
-> The term "table" is ambiguous, especially if topic is related to databases. CCDB uses the term "table type" for the definition of data (the shape), and "data set" or "constant set" for the data itself, i.g. values of table type.
+> The term "table" is ambiguous when talking about data, and it is especially ambiguous when topic is related to databases. Thus CCDB uses the term "**table type**" for a definition of data (the shape), and "**data set**" or "**constant set**" for the data itself, i.g. values of table type.
 
+
+In the example with target position, the namepath "/target/position" is a table type, defining data arranged in three columns of type "float" and one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
+
+
+#### Columns
 
 Each column may have its own type and name (see below). 
 
 
-In our target position example, the namepath "/target/position" is a table type, defining data arranged in three float columns and one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
-
-***Column names:***
-Columns may have names, however column names are optional.
+***Column names*** - Columns may have names, however column names are optional.
 
 The "/target/position" example has 3 columns named "x", "y", and "z". They could be also identified as "0", "1", "2".
 
@@ -71,7 +73,8 @@ By contrast, a set of constants with a
 namepath "/FDC/CathodeStrips/pedestals" may have 100 values identified simply
 as 0, 1, 2, 3, ...
 
-***Column types:*** Column types may be one of the following:  
+
+***Column types*** - Column types may be one of the following:  
 - int
 - uint
 - long
