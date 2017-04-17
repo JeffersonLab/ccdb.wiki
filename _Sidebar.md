@@ -1,4 +1,4 @@
-1. [Introduction](Introduction)  
+1. [Introduction](/)  
 2. [Installation](Installation)  
 3. [Conceptual Design](Conceptual-Design)  
     * [Concepts-illustrated](Concepts-illustrated)  
