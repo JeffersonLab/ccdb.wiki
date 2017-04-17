@@ -59,12 +59,9 @@ In the example with target position, the namepath "/target/position" is a table 
 
 #### Columns
 
-Each column may have its own type and name (see below). 
+Each column has a type and may have a name. However column names are optional.
 
-
-***Column names*** - Columns may have names, however column names are optional.
-
-The "/target/position" example has 3 columns named "x", "y", and "z". They could be also identified as "0", "1", "2".
+The "/target/position" example has 3 columns named "x", "y", and "z". They could be also identified as 0, 1, 2.
 
 As another example, the ```/FDC/driftvelocity/timewalk_parameters``` parameters may have members
 "slope", "offset", and "exponent". 
@@ -85,16 +82,16 @@ as 0, 1, 2, 3, ...
 <br>  
 
 
-### Constant set and Assignments
+### Constant sets and Assignments
 
-Each table type may have multiple versions of the constant sets. Each constant set has at least one "assignment". The assignment holds the information specifying the association of the constant set with a context:
+Each table type may have multiple versions of constant sets, i.e. the data. Each constant set has at least one "assignment". The assignment holds the information specifying the association of the constant set with a context:
 
 - ***run range*** - Runs for which the data is valid
 - ***creation time*** - Creation time of the assignment (used for the history feature)
 - ***variation*** - Name of the variation
 - ***comment*** - Any useful comments about the assignment
 
-One could say that assignment shows the context within which the data "is correct."
+One could say that assignment shows the context within which the data "is correct". One could also say that while a constant set is data, an associated assignment is a header for this data. 
 
 A particular constant set can have several assignments. This allows the use the same constants for different run ranges and helps avoid "update anomalies."
 
