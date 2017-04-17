@@ -44,14 +44,16 @@ and database validation of namepath objects).
 /My-path/to/data_01            # OK
 /Some...thing/is wrong here!   # ERROR: illegal symbols '...', '!' and spaces.
 ```
+<br>
 
-\
 
 ### Tables Types
 Each namepath corresponds to a "table type". The idea of table type is that while data values may change, "the shape" of the table never does. 
 
 
-> Note that the term "table" is ambiguous especially if topic is related to databases. CCDB uses the term "table type" for the definition of data (the shape), and "data set" or "constant set" for the data itself, i.g. values of table type.
+Since the term "table" is ambiguous*, CCDB uses the term "table type" for the definition of data (the shape), and "data set" or "constant set" for the data itself, i.g. values of table type.
+
+> Note that the term "table" is especially ambiguous if topic is related to databases
 
 
 **Table type** - defines columns and a number of rows. Each column may have its own type and name (see below). 
