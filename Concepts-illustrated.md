@@ -47,8 +47,6 @@ and database validation of namepath objects).
 
 \
 
-\
-
 ### Tables Types
 Each namepath corresponds to a "table type". The idea of table type is that while data values may change, "the shape" of the table never does. 
 
