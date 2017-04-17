@@ -1,9 +1,4 @@
 ## Introduction
-
-<br><br><br>
-  
-  
-## Introduction
 Let's take a simple example of calibration data, say "target position," which is defined by three coordinates x, y, z, each represented by floating point number.
 
 Using C++ as an example language, if a user asks for "target position":
@@ -49,7 +44,8 @@ and database validation of namepath objects).
 /My-path/to/data_01            # OK
 /Some...thing/is wrong here!   # ERROR: illegal symbols '...', '!' and spaces.
 ```
-<br>
+
+***
 
 
 ### Tables Types
