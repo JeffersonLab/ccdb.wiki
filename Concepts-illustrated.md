@@ -1,4 +1,6 @@
 ## Introduction
+
+## Introduction
 Let's take a simple example of calibration data, say "target position," which is defined by three coordinates x, y, z, each represented by floating point number.
 
 Using C++ as an example language, if a user asks for "target position":
