@@ -1,7 +1,7 @@
 1. [Introduction](Introduction)  
 2. [Installation](Installation)  
-3. [Conceptual Design](Conceptual Design)  
-    * [Concepts-illustrated](Concepts illustrated)  
+3. [Conceptual Design](Conceptual-Design)  
+    * [Concepts-illustrated](Concepts-illustrated)  
 4. CCDB command line interface (CLI)  
 5. [C++ API](C---Overview)  
 5. JANA API  
