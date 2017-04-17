@@ -45,8 +45,8 @@ and database validation of namepath objects).
 /Some...thing/is wrong here!   # ERROR: illegal symbols '...', '!' and spaces.
 ```
 
-***
-
+\
+\
 
 ### Tables Types
 Each namepath corresponds to a "table type". The idea of table type is that while data values may change, "the shape" of the table never does. 
