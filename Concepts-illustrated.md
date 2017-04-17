@@ -54,7 +54,7 @@ Each namepath corresponds to a "table type". **Table type** * - defines columns 
 > The term "table" is ambiguous when talking about data, and it is especially ambiguous when topic is related to databases. Thus CCDB uses the term "**table type**" for a definition of data (the shape), and "**data set**" or "**constant set**" for the data itself, i.g. values of table type.
 
 
-In the example with target position, the namepath "/target/position" is a table type, defining data arranged in three columns of type "float" and one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
+In the example with target position, the namepath "/target/position" is a table type, defining data arranged in three columns of type "float" and one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z".
 
 
 #### Columns
@@ -85,8 +85,9 @@ as 0, 1, 2, 3, ...
 <br>  
 
 
-### Data and Assignments
-Each type table may have multiple versions of the constant sets. Each constant set has at least one "assignment". The assignment holds the information specifying the association of the constant set with a context:
+### Constant set and Assignments
+
+Each table type may have multiple versions of the constant sets. Each constant set has at least one "assignment". The assignment holds the information specifying the association of the constant set with a context:
 
 - ***run range*** - Runs for which the data is valid
 - ***creation time*** - Creation time of the assignment (used for the history feature)
