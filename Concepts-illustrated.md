@@ -48,15 +48,13 @@ and database validation of namepath objects).
 
 
 ### Tables Types
-Each namepath corresponds to a "table type". The idea of table type is that while data values may change, "the shape" of the table never does. 
+Each namepath corresponds to a "table type". **Table type** * - defines columns and a number of rows. The idea behind of "type table" is that while data values may change, "the shape" of the table never does. 
 
 
-Since the term "table" is ambiguous*, CCDB uses the term "table type" for the definition of data (the shape), and "data set" or "constant set" for the data itself, i.g. values of table type.
-
-> Note that the term "table" is especially ambiguous if topic is related to databases
+> The term "table" is ambiguous, especially if topic is related to databases. CCDB uses the term "table type" for the definition of data (the shape), and "data set" or "constant set" for the data itself, i.g. values of table type.
 
 
-**Table type** - defines columns and a number of rows. Each column may have its own type and name (see below). 
+Each column may have its own type and name (see below). 
 
 
 In our target position example, the namepath "/target/position" is a table type, defining data arranged in three float columns and one row. Whatever the values of /target/position are, they are always presented as one row of "x", "y", "z" columns.
