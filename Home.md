@@ -1,12 +1,5 @@
-Welcome to the ccdb wiki!
-
 [[images/ccdb_tasks.png]]
 
-The data class model, where you can find classes for tables or directories, is located in:  
-[$CCDB_HOME/python/ccdb/model.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/model.py)
+The fundamental function of the calibration database is to serve the various sets of calibration constants necessary to reconstruct data from a particle physics detector with multiple quasi-independent sub-detectors. Each sub-detector will have its own unique needs for the form and function of constants. These constants will change as a function of run number, and the run number boundaries between changes in the constants will be different for different sub-detectors. In addition the procedure for obtaining the constants may change over the life of the experiment; the definition of "the best constants" for a given run will be a function of time. These points in time when new constants supersede old will also vary for different sub-detectors.
 
-And the core API functions are located in:  
-[$CCDB_HOME/python/ccdb/provider.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/provider.py)
 
-You can see more of... kind of examples of using the API at   
-[$CCDB_HOME/python/tests/provider_fixture.py](https://github.com/JeffersonLab/ccdb/blob/master/python/tests/provider_fixture.py)
