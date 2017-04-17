@@ -9,7 +9,7 @@ the calibration database should provide the appropriate data in the current cont
 ```cpp
 if (data["z"] > 30) ...
 ```
-"The current context" is the key phrase here, since the values of target position could be different for different runs. Values could change with time, for example, if more precise calibrations are performed. The user may also want to use a personal version of the data for exploring the effect of alternate settings.
+"The **current context**" is the key phrase here, since the values of target position could be different for different runs, values may change with time, e.g., if more precise calibration is performed. Also, a user may want to use a personal version of data for various reasons.
 
 [[images/target_position_sample.png]]
 
