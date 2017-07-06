@@ -20,8 +20,8 @@ The most essential [ccdb command](CCDB-CLI) is the main tool for CCDB management
 > ccdb -i
 ```
 
-Here is what the ```environment.bash``` script sets environment variables:
-* `CCDB_HOME`
+Here is what ```environment.bash``` does:
+* `CCDB_HOME` - sets to where environment.bash is located
 * `PATH` - adds `$CCDB_HOME/bin`
 * `LD_LIBRARY_PATH` - adds `$CCDB_HOME/lib`
 * `PYTHONPATH` - adds `$CCDB_HOME/python`
