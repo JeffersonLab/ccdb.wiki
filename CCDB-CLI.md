@@ -1,4 +1,4 @@
-CCDB provides `ccdb` command line interface which can be used for introspection and management of constants. 
+CCDB provides '`ccdb`' - command line interface for introspection and management of constants. 
 It can be used as interactive shell or to execute single commands. 
 <br>
 
