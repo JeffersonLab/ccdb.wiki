@@ -35,4 +35,4 @@ The picture above illustrates features of CCDB that involve control of the conte
 * Java API
 * Tools and utilities for managing the infrastructure
 
-[NEXT >](Concepts-illustrated#introduction)
+[NEXT >](Concepts-illustrated#concepts)
