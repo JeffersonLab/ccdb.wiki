@@ -8,7 +8,7 @@
     * [Constant-set & assignment](Concepts-illustrated#constant-sets-and-assignments)
     * [Requests](Concepts-illustrated#requests)
     * [Default values](Concepts-illustrated#default-values)
-4. CCDB command line interface (CLI)  
+4. [Command Line Interface (CLI)](CCDB-CLI)
 5. [C++ API](C---Overview)  
     * [Performance profiling](C---Overview#performance-profiling)
 5. JANA API  
