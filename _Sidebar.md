@@ -9,6 +9,9 @@
     * [Requests](Concepts-illustrated#requests)
     * [Default values](Concepts-illustrated#default-values)
 4. [Command Line Interface (CLI)](CCDB-CLI)
+    * [Help system](CCDB-CLI#help-system)
+    * [Commands consistency](CCDB-CLI#commands-consistancy)
+    * [Commands overview](CCDB-CLI#commands-overview)
 5. [C++ API](C---Overview)  
     * [Performance profiling](C---Overview#performance-profiling)
 5. JANA API  
