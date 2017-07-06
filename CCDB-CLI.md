@@ -95,13 +95,14 @@ There are unified flags to identify objects for all commands:
 *  *-a* - Assignment (usually identified by request or db ID)
 
 **Example. Info command**:
- 
+
+```
 ccdb -i
 > info -v default                                          (1)
 > info -d /TOF                                             (2)
 > info -t /TOF/params                                      (3)
 > info /TOF/params                                         (4)
-
+```
 1. Get information about "default" variation
 2. Get information about "/TOF" directory.
 3. Get information about "/TOF/params" type table
