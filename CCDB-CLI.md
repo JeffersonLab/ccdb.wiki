@@ -1,7 +1,7 @@
 CCDB provides console tool for introspection and managing constants database. 
 One can run it by 'ccdb' command. Console tools could be used as interactive shell 
 or just like command shell tool. 
-
+<br>
 
 **Example. Single command**:
 
@@ -13,6 +13,7 @@ ccdb -c "mysql://john@localhost:999" ls /TOF/params
 1. `-c` "mysql://john@localhost" - is `ccdb` global argument, which sets the [connection string](Concepts-illustrated#connection-strings). 
 2. `ls` - is a ccdb command which returns a list of directories and tables belonging `/TOF/params`
 3  `/TOF/params` is an argument of the `ls` command. Like a POSIX shell ls
+<br>
 
 
 **Example. Interactive session**:
@@ -45,7 +46,7 @@ ccdb -c "mysql://john@localhost:999" -i                  (1)
 Since ccdb objects have /name/paths and many other things that looks like 
 POSIX file system, the commands are very posix-shell-like.  
 <br>
-
+<br>
 
 ## Connecting to DB
 
