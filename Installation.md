@@ -6,7 +6,7 @@
 * [Distribution specific](#distribution-specific)
 
 
-##Quick start
+## Quick start
 
 CCDB consist of several packages, which provide APIs for different languages. Usually one doesn't need every CCDB feature installed. 
 
@@ -16,7 +16,7 @@ The ```ccdb``` command starts the main tool for CCDB management. It is written i
 git clone git@github.com:JeffersonLab/ccdb.git ccdb
 source ccdb/environment.bash
 
-#That's it! Check that it works
+That's it! Check that it works
 ccdb -i
 ```
 
