@@ -225,4 +225,31 @@ ccdb->GetCalib("/my/data");   // Good. Use only namepaths in production
 ccdb->GetCalib("/my/data:333::2017-04");  // Dangerous! Do only to DEBUG, 
                                           // remove ':333::2017-04' after!!!
 ```
+<br>
+
+
+
+## Connection string
+
+In order to connect to data source, CCDB uses so called `connection strings`. The connection strings have the same 
+form for all API-s and the `ccdb` CLI tool. The general form is:
+
+```
+dialect://username:password@host:port/database
+```
+
+For MySQL and SQLite databases the connection strings are:
+
+```
+mysql://user_name:password@host:port/database
+sqlite:///path_to_file
+```
+
+***(!)*** Note that because SQLite doesn't have user_name and password, it starts with 3 (three) slashes `///`.
+And thus there are 4 (four) slashes `////` in an absolute path to file.
+```
+sqlite:////home/user/example.db
+```
+
+
 
