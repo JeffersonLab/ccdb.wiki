@@ -19,7 +19,7 @@ The picture above illustrates features of CCDB that involve control of the conte
 - A history mechanism: by default CCDB honors the last assignment of data to a particular run, but one can always recover assignments made in the past.
 - Variations (equivalent to "branches" in version control systems): users have the ability to create and work with alternative versions of the data, varying the run assignments and/or the data itself.
 
-## Terms and concepts
+## Concepts
 [[images/target_position_naming.png]]
 
 ### Namepath
@@ -47,7 +47,7 @@ and database validation of namepath objects).
 <br>
 
 
-### Tables Types
+### Table Types
 Each namepath corresponds to a "table type". **Table type** * - defines columns and a number of rows. The idea behind of "type table" is that while data values may change, "the shape" of the table never does. 
 
 
