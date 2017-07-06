@@ -18,22 +18,20 @@ Usage as interactive shell:
      > q 
 ```
 
-#### Example 1. Command line:
+#### Example. Command line:
 ```
                 (1)                           (2)  (3)
       ccdb -c "mysql://john@localhost:999" ls /TOF/params
 ```
-1. **-c** "mysql://john@localhost" - sets the ccdb connection string. 
-   If no *-c*  flag is given, ccdb will try `CCDB_CONNECTION` environment 
-   variable, then use default connection string. 
-
-2. **ls** - is a ccdb command which returns a list of directories and tables
+1. `-c` "mysql://john@localhost" - sets the ccdb connection string. 
+   If no `-c`  flag is given, ccdb will try `CCDB_CONNECTION` environment 
+   variable, then use default (localhost) connection string.  
+2. `ls` - is a ccdb command which returns a list of directories and tables
      that belongs to directory '/TOF/params'
+3  `/TOF/params` is the argument of ls command. Like a POSIX shell ls.
 
-3  **/TOF/params** is the argument of ls command. Like a posix shell ls.
 
-
-### Example 2. Interactive:
+#### Example. Interactive session:
  
 ```
 ccdb -c "mysql://john@localhost:999" -i                  (1)
@@ -46,24 +44,23 @@ ccdb -c "mysql://john@localhost:999" -i                  (1)
 > q                                                      (6)
 ```
 
-1. flag '-i'  will start ccdbcmd in interactive mode. 
+1. flag `-i`  starts ccdb in interactive mode. 
 
-2. 'ls /TOF/params' - the result is exactly the same as in Example 1. 
+2. `ls /TOF/params` - the result is exactly the same as in Example 1. 
     One stays in the interactive shell after the execution.
 
-3. 'help' command provides list of commands and how to use each of them
+3. `help` command provides list of commands and how to use each of them
 
-4. executing next commands will reproduce Example 1 step by step. 
+4. executing next commands reproduces Example 1 step by step. 
 
-5. The same as in posix shell, ccdb interactive mode have the current working directory,
-   with relative and absolute pathes. *pwd* command will show the current
-   working directory.    
+5. The same as in POSIX shell, ccdb interactive mode has a current working directory,
+   with relative and absolute paths. `pwd` command shows the current directory.    
 
 6. to exit interactive mode enter 'q', 'quit' or press ctrl+D
 
 Since ccdb objects have /name/paths and many other things that looks like 
-POSIX file system, the commands are very posix-shell-like. 
-
+POSIX file system, the commands are very posix-shell-like.  
+<br>
 
 
 ## Help system 
@@ -72,7 +69,7 @@ POSIX file system, the commands are very posix-shell-like.
 one could get all the commands and how to use them. 
 
 By using 'howto' command one could get tutorials for typical situations. 
-
+<br>
 
 
 ## Commands
