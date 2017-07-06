@@ -1,6 +1,5 @@
-CCDB provides console tool for introspection and managing constants database. 
-One can run it by 'ccdb' command. Console tools could be used as interactive shell 
-or just like command shell tool. 
+CCDB provides `ccdb` command line interface which can be used for introspection and management of constants. 
+It can be used as interactive shell or to execute single commands. 
 <br>
 
 **Example. Single command**:
@@ -11,8 +10,8 @@ ccdb -c "mysql://john@localhost:999" ls /TOF/params
 ```
 
 1. `-c` "mysql://john@localhost" - is `ccdb` global argument, which sets the [connection string](Concepts-illustrated#connection-strings). 
-2. `ls` - is a ccdb command which returns a list of directories and tables belonging `/TOF/params`
-3  `/TOF/params` is an argument of the `ls` command. Like a POSIX shell ls
+2. `ls` - is a ccdb command which (like a POSIX ls) prints a list of directories and tables belonging to `/TOF/params`
+3  `/TOF/params` is an argument of the `ls` command. 
 <br>
 
 
@@ -29,24 +28,25 @@ ccdb -c "mysql://john@localhost:999" -i                  (1)
 > q                                                      (6)
 ```
 
-1. flag `-i`  starts ccdb in interactive mode. 
+1. flag `-i`  starts `ccdb` in the interactive mode. 
 
-2. `ls /TOF/params` - the result is exactly the same as in Example 1. 
-    One stays in the interactive shell after the execution.
+2. `ls /TOF/params` - the result is exactly the same as in the above example. 
 
 3. `help` command provides list of commands and how to use each of them
 
-4. executing next commands reproduces Example 1 step by step. 
+4. ccdb interactive mode has a current working directory,
+   with relative and absolute paths
 
-5. The same as in POSIX shell, ccdb interactive mode has a current working directory,
-   with relative and absolute paths. `pwd` command shows the current directory.    
+5. Same as for POSIX shell, `pwd` command shows the current directory.    
 
-6. to exit interactive mode enter 'q', 'quit' or press ctrl+D
+6. to exit interactive mode enter `q`, `quit` or press ctrl+D
 
 Since ccdb objects have /name/paths and many other things that looks like 
 POSIX file system, the commands are very posix-shell-like.  
+
 <br>
 <br>
+
 
 ## Connecting to DB
 
@@ -89,6 +89,7 @@ There are unified flags to identify objects for all commands:
 *  *-t* - Data table
 *  *-r* - Run or run-range
 *  *-d* - Directory
+*  *-a* - Assignment (usually identified by request or db ID)
 
 #### Example. Info command:
  
