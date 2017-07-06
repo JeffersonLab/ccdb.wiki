@@ -96,29 +96,34 @@ One could say that assignment shows the context within which the data "is correc
 A particular constant set can have several assignments. This allows the use the same constants for different run ranges and helps avoid "update anomalies."
 
 [[images/target_position_assignments.png]]
-<br> 
+
 
 To summarize all of the above concepts: One namepath may have several versions of data (constant sets), each such constant set is connected to one or more assignments. These assignments hold information about the right context (run number, variation, date) for each constant set. 
 
+<br> 
+
+
 ### Requests
 
-There are two contradicting accessing data use cases:
+There are two contradicting use cases:
 1. In general, getting constants should be as easy as to say "Give /target/position constants for June 2011"
-2. There should be the way to give the particular set of constants. This means that there should be an unique key for every set of data. 
+2. There should be the way to name (and give) a particular set of constants. This means that there should be an unique key for every set of data. 
 
 CCDB uses so called "Requests" to solve both of the problems. The full form of the request is 
 an "unique composite key" for the particular data values. 
 
 Full form of the request is 
 
+```
     </path/to/data>:<run>:<variation>:<time>
+```
 
 But to get the data user can specify only a part of the request. 
 The minimal request to get the data is just /path/to/data
 
-One may ommit any part of the request except name-path:
+One may omit any part of the request except name-path:
 
-* `/path/to/data` - just path to data, no run, variation and timestamp specified
+* `/path/to/data` - just path to data, no run, variation and timestamp is specified
 * `/path/to/data::mc` - no run specified, variation is "mc", no date specified 
 * `/path/to/data:::2029` - only path and date(year) are specified
 
@@ -150,18 +155,18 @@ means that the path and the date are specified but a run number and a variation 
 The time is parsed as:
 
 ```
-    *YYYY:MM:DD-hh:mm:ss* 
+    YYYY:MM:DD-hh:mm:ss
 ```
 
 Any non digit character may be used as separator instead of ':' and '-'
-
 so all these time strings are the same
-`
+
+```
     2029/06/17-22:03:05
     2029-06-17-22-03-05 
     2029/06/17:22/03/05 
     2029a06b17c22d03e05 
-`
+```
 
 One can omit any part of the time from the right. In this case the latest date for the omitted
 part is to be returned. 
@@ -192,16 +197,16 @@ In case of physics analysis, most probably, the software provides the run number
 ```bash
 > export JANA_CALIB_CONTEXT="variation=mc"
 > hd_root data_for_run_5000.evio
-# Here the preferred variation and run number are known by JANA and passed to CCDB
+# Now the preferred variation and the run number are known by JANA and passed to CCDB
 ```
 
-So, CCDB defaults and priorities (first is the highest)
+CCDB defaults and priorities (first is the highest)
 
 1. Run number, variation or date specified in a request  
     > if "/path/to/data:100" request is used, constants for run 100 are returned even if another run is actually being processed  
 2. Run number, variation or date provided by outer software.  
    > if 10200 run is being processed and `GetCalib("/path/to/data")` is called data for run 10200 are returned  
-3. 
+3. If it is not possible to deduce values   
     * run number 0
     * variation "default"
     * Current time
@@ -218,7 +223,7 @@ sh> ccdb cat /path/to/data    # constants for run 0 are returned
                               # no other run is given
 ```
 
-The ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework. But sometimes it is vital to get the particular data or override those values for ***debuging*** purposes. Use requests in this case and don't forget to remove everything beside a name-path after the debugging. 
+The ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework. But sometimes it is vital to get the particular data or override those values for ***debuging*** purposes. Use requests in this case and don't forget to remove everything beside a name-path ***after*** the debugging. 
 
 ```c++
 ccdb->GetCalib("/my/data");   // Good. Use only namepaths in production
