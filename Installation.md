@@ -8,9 +8,9 @@
 
 ## Quick start
 
-CCDB consist of several packages, which provide APIs for different languages. Usually a user doesn't need every CCDB feature installed. 
+**TL;DR;** CCDB consist of several packages, which provide APIs for different languages. Usually a user doesn't need every CCDB feature. 
 
-The most essential [ccdb command](CCDB-CLI) is the main tool for CCDB management. To install and run `ccdb` command:
+The most essential [ccdb command](CCDB-CLI) is the main tool for CCDB management. To install and run it:
 
 ```bash
 > git clone git@github.com:JeffersonLab/ccdb.git ccdb
@@ -20,12 +20,11 @@ The most essential [ccdb command](CCDB-CLI) is the main tool for CCDB management
 > ccdb -i
 ```
 
-Here the ```environment.bash``` script sets environment variables:
+Here is what the ```environment.bash``` script sets environment variables:
 * `CCDB_HOME`
-* `PATH`
-* `LD_LIBRARY_PATH`
-* `PYTHONPATH`
-to help with use of the C++ and Python APIs. 
+* `PATH` - adds `$CCDB_HOME/bin`
+* `LD_LIBRARY_PATH` - adds `$CCDB_HOME/lib`
+* `PYTHONPATH` - adds `$CCDB_HOME/python`
 
 
 To build **APIs:**
@@ -62,7 +61,7 @@ CODE FOR .bashrc:
 
     export LD_LIBRARY_PATH="$CCDB_HOME/lib":$LD_LIBRARY_PATH
     export PYTHONPATH="$CCDB_HOME/python":$PYTHONPATH
-    export PATH="$CCDB_HOME/bin":$
+    export PATH="$CCDB_HOME/bin":$PATH
 ```
 
 <br><br>
