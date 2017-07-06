@@ -8,6 +8,7 @@
     * [Constant-set & assignment](Concepts-illustrated#constant-sets-and-assignments)
     * [Requests](Concepts-illustrated#requests)
     * [Default values](Concepts-illustrated#default-values)
+    * [Connection strings](Concepts-illustrated#connection-strings)
 4. [Command Line Interface (CLI)](CCDB-CLI)
     * [Help system](CCDB-CLI#help-system)
     * [Commands consistency](CCDB-CLI#commands-consistancy)
