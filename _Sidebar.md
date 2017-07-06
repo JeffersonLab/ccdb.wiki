@@ -17,7 +17,7 @@
     * [Commands overview](CCDB-CLI#commands-overview)
 5. [C++ API](C---Overview)  
     * [Performance profiling](C---Overview#performance-profiling)
-5. JANA API  
+    * [JANA API](JANA API)
 7. [Python API](Python-API)  
     * [CLI-like API](Python-CLI-like-API)  
     * [Low Level API](Python-Low-Level-API)  
