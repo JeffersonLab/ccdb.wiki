@@ -96,3 +96,141 @@ One could say that assignment shows the context within which the data "is correc
 A particular constant set can have several assignments. This allows the use the same constants for different run ranges and helps avoid "update anomalies."
 
 [[images/target_position_assignments.png]]
+<br> 
+
+To summarize all of the above concepts: One namepath may have several versions of data (constant sets), each such constant set is connected to one or more assignments. These assignments hold information about the right context (run number, variation, date) for each constant set. 
+
+### Requests
+
+There are two contradicting accessing data use cases:
+1. In general, getting constants should be as easy as to say "Give /target/position constants for June 2011"
+2. There should be the way to give the particular set of constants. This means that there should be an unique key for every set of data. 
+
+CCDB uses so called "Requests" to solve both of the problems. The full form of the request is 
+an "unique composite key" for the particular data values. 
+
+Full form of the request is 
+
+    </path/to/data>:<run>:<variation>:<time>
+
+But to get the data user can specify only a part of the request. 
+The minimal request to get the data is just /path/to/data
+
+One may ommit any part of the request except name-path:
+
+* `/path/to/data` - just path to data, no run, variation and timestamp specified
+* `/path/to/data::mc` - no run specified, variation is "mc", no date specified 
+* `/path/to/data:::2029` - only path and date(year) are specified
+
+As it is shown in the examples above, one skips the run number and leave its place like "::" 
+to specify path and variation but to use the default run:
+
+So 
+
+```
+                   +-- variation
+                   |
+                   |
+   /path/to/data::mc
+                ^
+                |
+                +-- place where run number should be
+```
+
+
+And the request 
+
+```
+/path/to/data:::2029 
+```
+
+means that the path and the date are specified but a run number and a variation should be deduced. See the next chapter ([Default values](#default-values))
+
+
+The time is parsed as:
+
+```
+    *YYYY:MM:DD-hh:mm:ss* 
+```
+
+Any non digit character may be used as separator instead of ':' and '-'
+
+so all these time strings are the same
+`
+    2029/06/17-22:03:05
+    2029-06-17-22-03-05 
+    2029/06/17:22/03/05 
+    2029a06b17c22d03e05 
+`
+
+One can omit any part of the time from the right. In this case the latest date for the omitted
+part is to be returned. 
+
+Example: 
+
+"2011" - (Year 2011. Everything else is omitted), it will be interpreted as 2011/12/31-23:59:59 timestamp 
+so the latest constants for the year 2011 will be returned.
+
+"2012/05/21" - it interpreted as 2012/05/21-23:59:59, meaning to be the latest
+constants for 21 May 2012
+
+CCDB searches the closest constants before or equal to timestampt provided. 
+
+**WARNING** - Use requests (something with ':' after namepath) to manage the constants or *debug* the C++/python/Javan code. Never use requests (instead of simple namepath) in C++ or Java *production* code. See the next chapter!
+<br>
+
+### Default values
+
+There are two general cases of using the requests:
+1. To read out constants in physics analysis
+2. To manage constants with ccdb console or python
+
+In case of physics analysis, most probably, the software provides the run number being processed and allows to set a variation other parameters through command arguments or environment variables. 
+
+like JANA example:  
+```bash
+> export JANA_CALIB_CONTEXT="variation=mc"
+> hd_root data_for_run_5000.evio
+# now JANA knows the preferred variation and run number
+```
+
+So, CCDB defaults and priorities (first is highest)
+
+*Run number*:  
+1. Run number specified in a request 
+(if you use "/path/to/data:100" request, constants for run 100 will be returned dependless of the run being processed)  
+2. Software set global default run number. 
+(if 10200 run is being processed and you use "/path/to/data" data for run #10200 will be returned)  
+3. 0 - (means run number 0).
+
+*Variation*:  
+1. Variation specified in a request
+(if you use "/path/to/data::mc" request, constants for variation mc will be used dependless of the run being processed)  
+2. Global preferred variation set by software.  
+3. the "default" variation.  
+
+Time stamp:
+1. Request specified time will be used
+2. Constants time set by software. 
+2. Current time
+
+When one uses ccdb console tool in interactive mode, one can set the default run number by running 'run' command
+
+Example:
+
+```
+sh> ccdb -r 100 -i   # ccdb in interactive mode default run 100
+> cat /path/to/data       # commands get constants for run 100
+> cat /path/to/data:333   # constants for run 333 are returned
+                          # because request run has higher priority
+```
+```
+> ccdb cat /path/to/data  # constants for run 0 are returned - no other run given
+```
+
+The production physics analysis code should never use requests so that run, variation and possibly data is provided by the software framework as in the example above. But sometimes it is vital to get the particular data for debug purposes. Use requests in this case and don't forget to remove everything (except the name-path) after the debugging. 
+
+```c++
+calibrarion->GetCalib("/my/data");   // Good. Run number is 
+```
+
