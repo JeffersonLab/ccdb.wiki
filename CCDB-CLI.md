@@ -88,7 +88,7 @@ There are unified flags to identify objects for all commands:
 *  *-r* - Run or run-range
 *  *-d* - Directory
 
-### Example 6. Info command:
+#### Example. Info command:
  
       ccdbcmd -i
       > info -v default                                          (1)
@@ -106,11 +106,11 @@ There are unified flags to identify objects for all commands:
 
 ### Commands overview
 
-This table is printed if one executes "ccdbcmd help"
+This table is printed if one executes "ccdb help"
 
-+----------+-------------------+------------------------------------------------
+
 |(command) | (name)            |   (description):
-+----------+-------------------+------------------------------------------------
+|----------|-------------------|------------------------------------------------
 |  add     |   AddData         |   Add data constants
 |  info    |   Info            |   Prints extended information about an object
 |  vers    |   Versions        |   Show versions of data for the specified table
@@ -123,39 +123,39 @@ This table is printed if one executes "ccdbcmd help"
 |  mktbl   |   MakeTable       |   Create constants type table
 |  cat     |   Cat             |   Show assignment data by ID
 |  ls      |   List            |   List objects in a given directory
-+----------+-------------------+------------------------------------------------
+|  log     |   Log             |   Get CCDB changes log
 
 Assuming that user is in interactive mode, one may categorize the commands:
 
 
 **To navigate directories**
 
-* pwd - prints curent directory
-* cd  - switch to specified directory
-* ls  - list objects in the directory (wildcards are allowed)
-* mkdir - creates directory
+* `pwd` - prints curent directory
+* `cd`  - switch to specified directory
+* `ls`  - list objects in the directory (wildcards are allowed)
+* `mkdir` - creates directory
 
 #### Example. Directory commands overview:
-
+```
     > pwd
 	> cd /TOF
 	> ls
 	> mkdir constants
 	> ls con*
-
+```
 
 **Get information about objects**
 
-* info - gets information about objects (use -v -r -d flags), see example 6.
-* vers - gets all versions of the table
-* cat  - displays values
-* dump - same as cat but dumps files to disk
-* logs - see logs information
+* `info` - gets information about objects (use -v -r -d flags), see example 6.
+* `vers` - gets all versions of the table
+* `cat`  - displays values
+* `dump` - same as cat but dumps files to disk
+* `log` - see logs information
 
 **Manage objects**
 
-* mkdir - creates directory
-* mktbl - creates data table
-* add - adds data from text file to table
+* `mkdir` - creates directory
+* `mktbl` - creates data table
+* `add` - adds data from text file to table
   (variation and runranges are created automatically by add command)
 
