@@ -2,36 +2,20 @@ CCDB provides console tool for introspection and managing constants database.
 One can run it by 'ccdb' command. Console tools could be used as interactive shell 
 or just like command shell tool. 
 
-Usage from command line is:
 
-```   
-ccdb <ccdb arguents> command <command arguments>
+**Example. Single command**:
+
+```
+       (1)                           (2)  (3)
+ccdb -c "mysql://john@localhost:999" ls /TOF/params
 ```
 
-Usage as interactive shell:
-
-```    
-     ccdb <arguments> -i 
-     > command1 
-     > command2 
-     > ...
-     > q 
-```
-
-#### Example. Command line:
-```
-                (1)                           (2)  (3)
-      ccdb -c "mysql://john@localhost:999" ls /TOF/params
-```
-1. `-c` "mysql://john@localhost" - sets the ccdb connection string. 
-   If no `-c`  flag is given, ccdb will try `CCDB_CONNECTION` environment 
-   variable, then use default (localhost) connection string.  
-2. `ls` - is a ccdb command which returns a list of directories and tables
-     that belongs to directory '/TOF/params'
-3  `/TOF/params` is the argument of ls command. Like a POSIX shell ls.
+1. `-c` "mysql://john@localhost" - is `ccdb` global argument, which sets the [connection string](Concepts-illustrated#connection-strings). 
+2. `ls` - is a ccdb command which returns a list of directories and tables belonging `/TOF/params`
+3  `/TOF/params` is an argument of the `ls` command. Like a POSIX shell ls
 
 
-#### Example. Interactive session:
+**Example. Interactive session**:
  
 ```
 ccdb -c "mysql://john@localhost:999" -i                  (1)
@@ -61,6 +45,23 @@ ccdb -c "mysql://john@localhost:999" -i                  (1)
 Since ccdb objects have /name/paths and many other things that looks like 
 POSIX file system, the commands are very posix-shell-like.  
 <br>
+
+
+## Connecting to DB
+
+`ccdb` command uses the [connection strings](Concepts-illustrated#connection-strings) to connect to data source. 
+
+1. `-c` flag as in the above example
+2. `CCDB_CONNECTION` environment variable
+    ```
+    export CCDB_CONNECTION=mysql://ccdb_user@hallddb.jlab.org/ccdb
+    ```
+3. In no other connection string is given, CCDB uses
+    ```
+    mysql://ccdb_user@localhost/ccdb
+    ```
+
+`-c` flag has the highest priority
 
 
 ## Help system 
