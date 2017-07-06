@@ -229,7 +229,7 @@ ccdb->GetCalib("/my/data:333::2017-04");  // Dangerous! Do only to DEBUG,
 
 
 
-## Connection string
+## Connection strings
 
 In order to connect to data source, CCDB uses so called `connection strings`. The connection strings have the same 
 form for all API-s and the `ccdb` CLI tool. The general form is:
