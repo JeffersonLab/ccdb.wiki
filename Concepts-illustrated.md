@@ -174,10 +174,12 @@ so the latest constants for the year 2011 will be returned.
 "2012/05/21" - it interpreted as 2012/05/21-23:59:59, meaning to be the latest
 constants for 21 May 2012
 
-CCDB searches the closest constants before or equal to timestampt provided. 
+CCDB searches the latest constants . 
 
-**WARNING** - Use requests (something with ':' after namepath) to manage the constants or *debug* the C++/python/Javan code. Never use requests (instead of simple namepath) in C++ or Java *production* code. See the next chapter!
+**WARNING** - Don't use requests (instead of simple namepath) in C++ or Java *production* code. Use it to manage constants or for debugging. See the next chapter!
 <br>
+
+
 
 ### Default values
 
@@ -193,27 +195,16 @@ In case of physics analysis, most probably, the software provides the run number
 # Here the preferred variation and run number are known by JANA and passed to CCDB
 ```
 
-So, CCDB defaults and priorities (first is highest)
+So, CCDB defaults and priorities (first is the highest)
 
-**Run number**:  
-1. Run number specified in a request  
-    > if you use "/path/to/data:100" request, constants for run 100 will be returned independently of the run being processed  
-2. Run number provided by outer software.  
-   > if 10200 run is being processed and you use "/path/to/data" data for run #10200 will be returned  
-3. 0 - (means run number 0).
-
-**Variation**:  
-1. Variation specified in a request  
-    > if you use "/path/to/data::mc" request, constants for variation mc will be used dependless of the run being processed  
-2. Global preferred variation set by software.  
-3. the "default" variation.  
-
-**Time stamp**:
-1. Request specified time will be used
-2. Constants time set by software. 
-2. Current time
-
-When one uses ccdb console tool in interactive mode, one can set the default run number by running 'run' command
+1. Run number, variation or date specified in a request  
+    > if "/path/to/data:100" request is used, constants for run 100 are returned even if another run is actually being processed  
+2. Run number, variation or date provided by outer software.  
+   > if 10200 run is being processed and `GetCalib("/path/to/data")` is called data for run 10200 are returned  
+3. 
+    * run number 0
+    * variation "default"
+    * Current time
 
 Example:
 
