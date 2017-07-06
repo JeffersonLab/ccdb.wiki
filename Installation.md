@@ -30,7 +30,7 @@ Here is what ```environment.bash``` does:
 To build **APIs:**
 * The C++ API is built by running ```$CCDB_HOME/scons``` (not ```scons install```). Adding the flag ```with-mysql=false``` makes scons build the C++ API with SQLite support only.
 * The Python API is ready right away.
-* The Java API ready to use without compilation. One needs to add the ccdb.jar file that is in ```java``` directory.
+* The Java API ready to use without compilation. `ccdb.jar` is located in `$CCDB_HOME/java` directory.
 
 The following chapters describe the details. 
 
