@@ -62,6 +62,8 @@ If nothing is given by `-c` or `CCDB_CONNECTION`, then ```mysql://ccdb_user@loca
 
 > NOTE: `-c` flag has the higher priority than `CCDB_CONNECTION`
 
+<br>
+<br>
 
 ## Help system 
 
@@ -69,17 +71,20 @@ If nothing is given by `-c` or `CCDB_CONNECTION`, then ```mysql://ccdb_user@loca
 one could get all the commands and how to use them. 
 
 By using 'howto' command one could get tutorials for typical situations. 
+
 <br>
+<br>
+
 
 
 ## Commands
 
-### Commands consistancy
+### Commands consistency
 
-Command arguments are choosen to be consistant with other commands. Some flags 
+Command arguments are chosen to be consistent between commands. Some flags 
 and argument formats means the same across all commands. 
-What are these flags? There are several types of "objects" in ccdb. Like
-directories, variation, run nuber. Some commands may be applied for different objects. 
+CCDB has several classes of objects: directories, type tables, variations, run number, assignments. 
+Some commands may be applied for different classes. 
 For example 'info' command may be executed against directory, table or variation
 There are unified flags to identify objects for all commands:
 
@@ -89,20 +94,18 @@ There are unified flags to identify objects for all commands:
 *  *-d* - Directory
 *  *-a* - Assignment (usually identified by request or db ID)
 
-#### Example. Info command:
+**Example. Info command**:
  
-      ccdbcmd -i
-      > info -v default                                          (1)
-	  > info -r all                                              (2)
-	  > info -d /TOF                                             (3)
-	  > info -t /TOF/params                                      (4)
-	  > info /TOF/params                                         (5)
+ccdb -i
+> info -v default                                          (1)
+> info -d /TOF                                             (2)
+> info -t /TOF/params                                      (3)
+> info /TOF/params                                         (4)
 
 1. Get information about "default" variation
-2. Get information about "all" runrange. "all" runrange is [0, infinite_run]
-3. Get information about "/TOF" directory.
-4. Get information about "/TOF/params" type table
-5. By default '*info*' treat non flag argument as a name of a table. 
+2. Get information about "/TOF" directory.
+3. Get information about "/TOF/params" type table
+4. By default '*info*' treat non flag argument as a name of a table. 
 
 
 ### Commands overview
