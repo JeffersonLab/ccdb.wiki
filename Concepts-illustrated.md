@@ -197,14 +197,14 @@ So, CCDB defaults and priorities (first is highest)
 
 **Run number**:  
 1. Run number specified in a request  
-(if you use "/path/to/data:100" request, constants for run 100 will be returned independently of the run being processed)  
+    > if you use "/path/to/data:100" request, constants for run 100 will be returned independently of the run being processed  
 2. Run number provided by outer software.  
-(if 10200 run is being processed and you use "/path/to/data" data for run #10200 will be returned)  
+   > if 10200 run is being processed and you use "/path/to/data" data for run #10200 will be returned  
 3. 0 - (means run number 0).
 
 **Variation**:  
-1. Variation specified in a request
-(if you use "/path/to/data::mc" request, constants for variation mc will be used dependless of the run being processed)  
+1. Variation specified in a request  
+    > if you use "/path/to/data::mc" request, constants for variation mc will be used dependless of the run being processed  
 2. Global preferred variation set by software.  
 3. the "default" variation.  
 
@@ -227,11 +227,12 @@ sh> ccdb cat /path/to/data    # constants for run 0 are returned
                               # no other run is given
 ```
 
-The ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework. At the same time, sometimes it is vital to get the particular data and override those values for ***debug*** purposes. Use requests in this case and don't forget to remove everything beside a name-path after the debugging. 
+The ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework. But sometimes it is vital to get the particular data or override those values for ***debuging*** purposes. Use requests in this case and don't forget to remove everything beside a name-path after the debugging. 
 
 ```c++
-calibrarion->GetCalib("/my/data");   // Good. Run number is 
-calibrarion->GetCalib("/my/data:333::2017-04");  // Dangerous! Do for DEBUG only
+calibrarion->GetCalib("/my/data");   // Good. Use only namepaths in production
+calibrarion->GetCalib("/my/data:333::2017-04");  // Dangerous! Do for DEBUGGING only, 
+                                                 // remove ':333::2017-04' after!!!
 
 ```
 
