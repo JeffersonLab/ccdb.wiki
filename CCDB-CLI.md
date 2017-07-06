@@ -53,14 +53,14 @@ POSIX file system, the commands are very posix-shell-like.
 `ccdb` command uses the [connection strings](Concepts-illustrated#connection-strings) to connect to data source. 
 The connection string should be provided by:
 
-1. **-c <connection string>** flag (as in the above example)
+1. **-c <connection string>** flag (as in the above example) or by
 
 2. **CCDB_CONNECTION** environment variable
     > `export CCDB_CONNECTION=mysql://ccdb_user@hallddb.jlab.org/ccdb`
 
-If no connection string is given by `-c` or `CCDB_CONNECTION`, then ```mysql://ccdb_user@localhost/ccdb``` is used. 
+If nothing is given by `-c` or `CCDB_CONNECTION`, then ```mysql://ccdb_user@localhost/ccdb``` is used. 
 
-`-c` flag has the highest priority
+> NOTE: `-c` flag has the higher priority than `CCDB_CONNECTION`
 
 
 ## Help system 
