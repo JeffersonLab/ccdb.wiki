@@ -8,19 +8,25 @@
 
 ## Quick start
 
-CCDB consist of several packages, which provide APIs for different languages. Usually one doesn't need every CCDB feature installed. 
+CCDB consist of several packages, which provide APIs for different languages. Usually a user doesn't need every CCDB feature installed. 
 
-The ```ccdb``` command starts the main tool for CCDB management. It is written in pure python. To use the ```ccdb``` command, you have to get the ccdb source code and setup your environment. Installation looks like this:
+The most essential [ccdb command](CCDB-CLI) is the main tool for CCDB management. To install and run `ccdb` command:
 
 ```bash
-git clone git@github.com:JeffersonLab/ccdb.git ccdb
-source ccdb/environment.bash
+> git clone git@github.com:JeffersonLab/ccdb.git ccdb
+> source ccdb/environment.bash
 
-That's it! Check that it works
-ccdb -i
+# That's it! Check that it works
+> ccdb -i
 ```
 
-Here the ```environment.bash``` script sets the ***CCDB_HOME*** environment variable and adds appropriate CCDB-related directories to ***PATH***, ***LD_LIBRARY_PATH***, and ***PYTHONPATH*** to help with use of the C++ and Python APIs. 
+Here the ```environment.bash``` script sets environment variables:
+* `CCDB_HOME`
+* `PATH`
+* `LD_LIBRARY_PATH`
+* `PYTHONPATH`
+to help with use of the C++ and Python APIs. 
+
 
 To build **APIs:**
 * The C++ API is built by running ```$CCDB_HOME/scons``` (not ```scons install```). Adding the flag ```with-mysql=false``` makes scons build the C++ API with SQLite support only.
@@ -90,7 +96,7 @@ MySQL, a fully-functional database system, was envisioned in the original design
 MySQL
 -----
  
- (!) SKIP this step if you are NOT going to install a MySQL-based CCDB database.
+ (!) SKIP this step if you are NOT going to install a MySQL CCDB database on YOUR server.
 
  If you would like to install a MySQL database on the local machine, you need to create the database first. By default it is called ccdb. The SQL commands in $CCDB_HOME/sql/ccdb.mysql.sql will generate a schema for you. A MySQL-Workbench project with the correct MySQL schema, ccdb_eer_diagram.mwb, is located in the same directory.
 <!--- got to here --->
