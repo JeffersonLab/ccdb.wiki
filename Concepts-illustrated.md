@@ -105,9 +105,9 @@ To summarize all of the above concepts: One namepath may have several versions o
 
 ### Requests
 
-There are two contradicting use cases:
-1. In general, getting constants should be as easy as to say "Give /target/position constants for June 2011"
-2. There should be the way to name (and give) a particular set of constants. This means that there should be an unique key for every set of data. 
+There are two use cases:
+1. In general, getting constants should be as easy as to say "Give me /target/position for June 2011"
+2. Sometimes need a way to name (and get) the particular set of constants. This means that there should be an unique key for every set of data. 
 
 CCDB uses so called "Requests" to solve both of the problems. The full form of the request is 
 an "unique composite key" for the particular data values. 
@@ -127,17 +127,12 @@ One may omit any part of the request except name-path:
 * `/path/to/data::mc` - no run specified, variation is "mc", no date specified 
 * `/path/to/data:::2029` - only path and date(year) are specified
 
-As it is shown in the examples above, one skips the run number and leave its place like "::" 
-to specify path and variation but to use the default run:
-
-So 
+So e.g. to to specify path and variation but to use the default run one skips the run number and leaves its place like "::" 
 
 ```
                    +-- variation
                    |
-                   |
    /path/to/data::mc
-                ^
                 |
                 +-- place where run number should be
 ```
