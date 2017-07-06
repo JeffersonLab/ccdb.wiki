@@ -1,0 +1,1 @@
+CCDB-JANA API is now a part of JANA (JLab Data Analysis Framework). The framework and the documentation are [available here](www.jlab.org/JANA)
