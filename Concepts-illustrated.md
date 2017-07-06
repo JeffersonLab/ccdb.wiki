@@ -221,9 +221,8 @@ sh> ccdb cat /path/to/data    # constants for run 0 are returned
 The ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework. But sometimes it is vital to get the particular data or override those values for ***debuging*** purposes. Use requests in this case and don't forget to remove everything beside a name-path after the debugging. 
 
 ```c++
-calibrarion->GetCalib("/my/data");   // Good. Use only namepaths in production
-calibrarion->GetCalib("/my/data:333::2017-04");  // Dangerous! Do for DEBUGGING only, 
-                                                 // remove ':333::2017-04' after!!!
-
+ccdb->GetCalib("/my/data");   // Good. Use only namepaths in production
+ccdb->GetCalib("/my/data:333::2017-04");  // Dangerous! Do only to DEBUG, 
+                                          // remove ':333::2017-04' after!!!
 ```
 
