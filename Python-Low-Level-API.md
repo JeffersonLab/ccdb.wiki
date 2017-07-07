@@ -16,8 +16,11 @@ Low level python API allows one to work with CCDB using python objects. So the c
 ```
 
 ## Examples
-The main readout example file can be found at:  
+Read all kinds of data from CCDB:  
 [$CCDB_HOME/python/example_llapi_readout.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_readout.py)
+
+Read constants, change value and save back:
+[$CCDB_HOME/python/example_llapi_change_value.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_change_value.py)
 
 Some example of how to add data is here:  
 [$CCDB_HOME/python/example_llapi_add_custom_data.py](https://github.com/JeffersonLab/ccdb/blob/master/python/example_llapi_add_custom_data.py)
