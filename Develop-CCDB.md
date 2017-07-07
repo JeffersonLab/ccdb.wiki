@@ -2,8 +2,10 @@
 
 Unit tests look for two environment variables:
 
-1. `CCDB_TEST_MYSQL_CONNECTION` - if not found `mysql://ccdb_user@127.0.0.1:3306/test_ccdb` is used
-2. `CCDB_TEST_SQLITE_CONNECTION` - if not found `sqlite:///$CCDB_HOME/sql/ccdb.sqlite` is used
+1. `CCDB_TEST_MYSQL_CONNECTION`   
+    if not found `mysql://ccdb_user@127.0.0.1:3306/test_ccdb` is used
+2. `CCDB_TEST_SQLITE_CONNECTION`  
+    if not found `sqlite:///$CCDB_HOME/sql/ccdb.sqlite` is used
 
 It is assumed that for unit tests on MySQL database, the schema with name `ccdb_test` and a user with name 
 `ccdb_user` are used. 
