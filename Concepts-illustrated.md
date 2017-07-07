@@ -183,17 +183,27 @@ CCDB searches the latest constants .
 
 ### Default values
 
-There are two general cases of using the requests:  
-1. To read out constants in physics analysis
+There are two general cases of the CCDB usage:  
+1. To read out constants in physics analysis (or similar)
 2. To manage constants with ccdb console or python
 
-In case of physics analysis, most probably, the software provides the run number being processed and allows to set a variation with other parameters through command line arguments or environment variables. See JANA framework example:  
+In the case of physics analysis, most probably, the software provides a number of the run being processed and allows to set parameters like a variation name through command line arguments or environment variables. 
+
+**JANA framework example**:  
 
 ```bash
 > export JANA_CALIB_CONTEXT="variation=mc"
 > hd_root data_for_run_5000.evio
-# Now the preferred variation and the run number are known by JANA and passed to CCDB
 ```
+Now JANA knows that preferred variation is "mc" and the run number = 5000 is obtained from the data file. 
+Thus when the constants are requested by namepaths "the right context" is deduced:
+
+```c++
+auto data = ccdb->GetCalib("/target/position"); 
+// The latest data for run=5000 and variation=mc is selected 
+```
+
+
 
 CCDB defaults and priorities (first is the highest)
 
@@ -206,7 +216,7 @@ CCDB defaults and priorities (first is the highest)
     * variation "default"
     * Current time
 
-Example:
+**Example. ccdb command**:
 
 ```
 sh> ccdb -r 100 -i            # interactive mode, run 100
@@ -218,11 +228,11 @@ sh> ccdb cat /path/to/data    # constants for run 0 are returned
                               # no other run is given
 ```
 
-The ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework. But sometimes it is vital to get the particular data or override those values for ***debuging*** purposes. Use requests in this case and don't forget to remove everything beside a name-path ***after*** the debugging. 
+Sometimes it is vital to get the particular data for ***debuging*** purposes. Requests are to be used in this case.  Don't forget to remove everything beside a name-path ***after*** the debugging, because the ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework.
 
 ```c++
 ccdb->GetCalib("/my/data");   // Good. Use only namepaths in production
-ccdb->GetCalib("/my/data:333::2017-04");  // Dangerous! Do only to DEBUG, 
+ccdb->GetCalib("/my/data:333::2017-04");  // Danger! Use only to DEBUG, 
                                           // remove ':333::2017-04' after!!!
 ```
 <br>
