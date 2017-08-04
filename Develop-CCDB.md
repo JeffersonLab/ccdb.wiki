@@ -23,7 +23,7 @@ mysql -u root -p -e "GRANT ALL PRIVILEGES ON ccdb_test.* TO 'ccdb_user'@'localho
 There is a helpful script that allows to re/create the test database contents
 
 ```bash
-> python $CCDB_HOME/python/tests/helper.py -rmysql
+> python $CCDB_HOME/python/tests/helper.py --rmysql
 ```
 
 
