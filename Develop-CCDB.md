@@ -12,7 +12,7 @@ It is assumed that for unit tests on MySQL database, the schema with name `ccdb_
 
 To create a user
 ```bash
-mysql -u root -p -e "CREATE USER ccdb_user;"
+mysql -u root -p -e "CREATE USER ccdb_user@'localhost';"
 ```
 
 To give a permission for the user 
