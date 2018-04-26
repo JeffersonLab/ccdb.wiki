@@ -228,7 +228,7 @@ sh> ccdb cat /path/to/data    # constants for run 0 are returned
                               # no other run is given
 ```
 
-Sometimes it is vital to get the particular data for ***debuging*** purposes. Requests are to be used in this case.  Don't forget to remove everything beside a name-path ***after*** the debugging, because the ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework.
+Sometimes it is vital to get the particular data for ***debugging*** purposes. Requests are to be used in this case.  Don't forget to remove everything beside a name-path ***after*** the debugging, because the ***production*** physics analysis code should ***never*** use requests, because run, variation and time given in requests override values provided by the software framework.
 
 ```c++
 ccdb->GetCalib("/my/data");   // Good. Use only namepaths in production
