@@ -31,6 +31,107 @@ CCDB C++ library consists of separate levels (see fig. \ref{pic:cpp_api_levels})
     That is the reason why Low level API should be kept separated and 
     used only in CCDB higher levels.
 
+<br>
+## Connection management
+
+In general MySQL connection is a limited resource. That is how CCDB treats MySQL connection. 
+
+ 1. Lazy MySQL connection
+
+```C++
+
+// Connection is not really established when using CreateCalibration
+auto calib = CalibrationGenerator::CreateCalibration("<connection string>",...)
+
+// Or directly calling a constructor
+auto calib = new MySqlConnection(...);
+calib->Connect("<connection string>");   // Not even on the "connect" method
+
+// CCDB connects to DB on the first time it really needs DB
+auto data = calib->GetCalib(...);        // Here connection is opened or reopened is closed before
+```
+
+ 2. Suspend connection during inactivity
+```C++
+// CCDB tracks the last time it retrieved data from DB. GetLastActivityTime() method returns the time. 
+// It can be used to check if connection should be closed due to inactivity. 
+// CCDB doesn't have automatic timer by design. User is responsible (!) for doing something like:
+if (time_now - calib->GetLastActivityTime() > TIME_THRESHOLD) {   // TIME_THRESHOLD is set by user
+    calib->Disconnect();   // Really closes connection from DB
+}
+
+// After you closed the connection...
+auto data = calib->GetCalib(...);        // Here connection will be reopened/opened
+```
+
+ 3. Disconnect from DB
+
+```C++
+calib->Disconnect();   // Really closes connection from DB
+auto data = calib->GetCalib(...);        // Here connection will be reopened/opened
+delete calib;          // RAII closes the connection too
+```
+
+Connection class is made in the assumption of usage:
+
+1. *Intensive beginning, idle during event processing*.  In the beginning of work, analyzing software has an initialization phase. During this phase a lot of requests are made to DB. During event processing, the requests are rare or absent at all. 
+Thus it is 
+
+```c++
+    /**
+     * @brief Connects to database using connection string
+     *
+     * Connects to database using connection string
+     * the Connection String generally has form:
+     * <type>://<needed information to access data>
+     *
+     * The examples of the Connection Strings are:
+     *
+     * @see MySQLCalibration
+     * mysql://<username>:<password>@<mysql.address>:<port>/<database>
+     *
+     * @see SQLiteCalibration
+     * sqlite://<path to sqlite file>
+     *
+     * @param connectionString the Connection String
+     * @return true if connected
+     */
+    virtual bool Connect(std::string connectionString) = 0;
+
+
+    /**
+     * @brief indicates ether the connection is open or not
+     *
+     * @return true if  connection is open
+     */
+    virtual bool IsConnected() = 0;
+
+
+    /**
+     * @brief closes connection to data
+     * Closes connection to data.
+     * If underlayed @see DProvider* object is "locked"
+     * (user could check this by
+     *
+     */
+    virtual void Disconnect() = 0;
+    
+
+    /**
+     * @brief Connects to database using the connection string 
+     *        of the last @see Connect function call
+     *
+     * @remark Just returns true if already connected
+     * @exception logic_error if Connect hasn't been called before
+     * 
+     * @return true if connected
+     */
+virtual bool Reconnect();
+
+/** @brief gets connection string which is used for current provider */
+virtual string GetConnectionString() const;
+```
+
 
 ## Performance profiling
 
