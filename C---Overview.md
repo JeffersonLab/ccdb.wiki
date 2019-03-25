@@ -32,36 +32,58 @@ CCDB C++ library consists of separate levels (see fig. \ref{pic:cpp_api_levels})
     used only in CCDB higher levels.
 
 <br>
+
+## Connection to database
+
+[ccdb::Calibration class](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/Calibration.h) is responsible for holding a connection with DB. 
+
+[ccdb::MySQLCalibration](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/MySQLCalibration.h) and 
+[ccdb::SQLiteCalibration](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/SQLiteCalibration.h) inherits it and provide implementation for concrete DB
+
+[ccdb::CalibrationGenerator](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/CalibrationGenerator.h) can be used to automatically instantiate the right  Calibration type according to connection parameter; 
+
+```
+// Here MySQLCalibration will be created according to "mysql://..." connection string
+auto calib = CalibrationGenerator::CreateCalibration("mysql://ccdb@hallddb.jlab.org",...);
+```
+
 ## Connection management
 
 In general MySQL connection is a limited resource. That is how CCDB treats MySQL connection. 
 
- 1. Lazy MySQL connection
+There are general ways of how one manages CCDB connection. Manually or by using CalibrationGenerator.
+
+ 1. Creating and managing MySqlConnection manually:
 
 ```C++
 
 // Connection is not really established when using CreateCalibration
 auto calib = CalibrationGenerator::CreateCalibration("<connection string>",...)
 
-// Or directly calling a constructor
+// Using direct constructor doesn't auto connect too
 auto calib = new MySqlConnection(...);
-calib->Connect("<connection string>");   // Not even on the "connect" method
 
-// CCDB connects to DB on the first time it really needs DB
-auto data = calib->GetCalib(...);        // Here connection is opened or reopened is closed before
+// 2 ways to establish the connection:
+// Use Connect() method explicitly
+calib->Connect("<connection string>");   // Connect to a connection str
+calib->Reconnect();                      // Connect if connection str is known
+                                         // (do nothing if already connected)
+
+// AUTO connect to DB on the first time it really needs DB
+auto data = calib->GetCalib(...);        // Here connection is opened
 ```
 
  2. Suspend connection during inactivity
 ```C++
-// CCDB tracks the last time it retrieved data from DB. GetLastActivityTime() method returns the time. 
-// It can be used to check if connection should be closed due to inactivity. 
-// CCDB doesn't have automatic timer by design. User is responsible (!) for doing something like:
+// CCDB tracks the last time it retrieved data from DB. returns the time. 
+// GetLastActivityTime() can be used to check if connection should be closed due to inactivity. 
+// CCDB doesn't have automatic timer. User is responsible (!) for doing like:
 if (time_now - calib->GetLastActivityTime() > TIME_THRESHOLD) {   // TIME_THRESHOLD is set by user
     calib->Disconnect();   // Really closes connection from DB
 }
 
 // After you closed the connection...
-auto data = calib->GetCalib(...);        // Here connection will be reopened/opened
+auto data = calib->GetCalib(...);      // Connection is be reopened/opened
 ```
 
  3. Disconnect from DB
@@ -70,6 +92,41 @@ auto data = calib->GetCalib(...);        // Here connection will be reopened/ope
 calib->Disconnect();   // Really closes connection from DB
 auto data = calib->GetCalib(...);        // Here connection will be reopened/opened
 delete calib;          // RAII closes the connection too
+```
+
+4. Check the connection and other handy functions
+```C++
+calib->IsConnected();  // To check the connection status
+```
+
+5. Using CalibrationGenerator to manage connections and their inactivity. (which automates calibration management)
+
+```C++
+// CreateCalibration static method create calibration and connects to DB
+// Inactivity whould be treated as in 'manual' way
+auto calib = CalibrationGenerator::CreateCalibration("<connection string>",...)
+// now user responsible for dealing with calib 
+delete calib;  // in the end. 
+
+// Or one can create CalibrationGenerator class to manage calibrations manually
+CalibrationGenerator generator;
+auto calib = generator.MakeCalibration("<connection string>",...)
+
+// Automatically close inactive connections
+// Call UpdateInactivity() periodically to. CCDB doesn't have internal timer by itself. 
+// If CCDB disconnects and data is requested it autoreconnects
+generator.UpdateInactivity();   // Call it periodically
+
+// You may control when CCDB disconnects:
+time_t GetMaxInactiveTime() const;
+void SetMaxInactiveTime(time_t val);  //if 0 inactivity isn't checked by UpdateInactivity 
+
+// (!!!) In current implementation if MakeCalibration is used, 
+// you'd better not delete the connections manually
+auto calib = generator.MakeCalibration("<connection string>");
+delete calib;
+calib = generator.MakeCalibration("<SAME connection string>");  // ERROR. Deleted pointer. 
+
 ```
 
 Connection class is made in the assumption of usage:
