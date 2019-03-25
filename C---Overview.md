@@ -37,12 +37,14 @@ CCDB C++ library consists of separate levels (see fig. \ref{pic:cpp_api_levels})
 
 [ccdb::Calibration class](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/Calibration.h) is responsible for holding a connection with DB. 
 
-[ccdb::MySQLCalibration](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/MySQLCalibration.h) and 
-[ccdb::SQLiteCalibration](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/SQLiteCalibration.h) inherits it and provide implementation for concrete DB
+* [ccdb::MySQLCalibration](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/MySQLCalibration.h) and 
+* [ccdb::SQLiteCalibration](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/SQLiteCalibration.h) 
+
+inherit from Calibration to provide concrete implementations for MySQL and SQLite
 
 [ccdb::CalibrationGenerator](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/CalibrationGenerator.h) can be used to automatically instantiate the right  Calibration type according to connection parameter; 
 
-```
+```C++
 // Here MySQLCalibration will be created according to "mysql://..." connection string
 auto calib = CalibrationGenerator::CreateCalibration("mysql://ccdb@hallddb.jlab.org",...);
 ```
@@ -57,17 +59,17 @@ There are general ways of how one manages CCDB connection. Manually or by using 
 
 ```C++
 
-// Connection is not really established when using CreateCalibration
+// Connection is established when using CreateCalibration
 auto calib = CalibrationGenerator::CreateCalibration("<connection string>",...)
 
-// Using direct constructor doesn't auto connect too
+// Using direct constructor doesn't connect. Se further
 auto calib = new MySqlConnection(...);
 
 // 2 ways to establish the connection:
 // Use Connect() method explicitly
 calib->Connect("<connection string>");   // Connect to a connection str
-calib->Reconnect();                      // Connect if connection str is known
-                                         // (do nothing if already connected)
+calib->Reconnect();                      // Connect or do nothing if connected
+                                         // (Reconnect will fail if connection string is not set)
 
 // AUTO connect to DB on the first time it really needs DB
 auto data = calib->GetCalib(...);        // Here connection is opened
