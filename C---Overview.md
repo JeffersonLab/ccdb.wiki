@@ -104,10 +104,13 @@ delete calib;                      // RAII closes the connection too
 calib->IsConnected();  // To check the connection status
 ```
 
+### Managing Calibration by CalibrationGenerator
+
 5. Using CalibrationGenerator to manage connections and their inactivity. (which automates calibration management)
 
 ```C++
-// In this case the generator 
+// In this case the generator can automatically check inactivity of all 
+// connections it spawned with MakeCalibration method. 
 CalibrationGenerator generator;
 auto calib = generator.MakeCalibration("<connection string>",...)
 
@@ -119,16 +122,15 @@ generator.UpdateInactivity();   // Call it periodically
 // CCDB automatically reconnects to DB
 calib->GetCalib(<request>);  // <= OK, ccdb will reconnect
 
-
-// (!!!) In current implementation if CalibrationGenerator is used, 
-// do not not delete the connections manually
+// (!!!) In current implementation if CalibrationGenerator::MakeCalibration
+// is used, do not not delete the connections manually (with delete)
 auto calib = generator.MakeCalibration("<connection string>");
 delete calib;
 calib = generator.MakeCalibration("<SAME connection string>");  // Problem. Deleted pointer. 
 ```
 
 ```C++
-// You may control when CCDB disconnects:
+// You may control when CalibrationGenerator disconnects:
 time_t GetMaxInactiveTime() const;
 void SetMaxInactiveTime(time_t val);  //if 0 inactivity isn't checked by UpdateInactivity 
 ```
