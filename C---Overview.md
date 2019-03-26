@@ -55,30 +55,33 @@ In general MySQL connection is a limited resource. That is how CCDB treats MySQL
 
 There are general ways of how one manages CCDB connection. Manually or by using CalibrationGenerator.
 
- 1. Creating and managing MySqlConnection manually:
+### Managing MySQLCalibration manually
+
+ 1. When the connection is really established:
 
 ```C++
 
-// Connection is established when using CreateCalibration
+// Connection is established when using CreateCalibration static method:
 auto calib = CalibrationGenerator::CreateCalibration("<connection string>",...)
 
-// Using direct constructor doesn't connect. Se further
+// Using direct constructor doesn't establish the connection .
 auto calib = new MySqlConnection(...);
 
 // 2 ways to establish the connection:
 // Use Connect() method explicitly
-calib->Connect("<connection string>");   // Connect to a connection str
-calib->Reconnect();                      // Connect or do nothing if connected
+calib->Connect("<connection string>");   // Makes database connection
+calib->Reconnect();                      // Makes database connection if not exist
                                          // (Reconnect will fail if connection string is not set)
 
-// AUTO connect to DB on the first time it really needs DB
-auto data = calib->GetCalib(...);        // Here connection is opened
+// If connection string is set but Calibration is not connected
+// CCDB automatically establish the connection when it is required
+auto data = calib->GetCalib(...);        // Here connection is opened/reopened
 ```
 
  2. Suspend connection during inactivity
 ```C++
-// CCDB tracks the last time it retrieved data from DB. returns the time. 
-// GetLastActivityTime() can be used to check if connection should be closed due to inactivity. 
+// Calibration class tracks the last time it retrieved data from DB. 
+// GetLastActivityTime() can be used for that to check inactivity time. 
 // CCDB doesn't have automatic timer. User is responsible (!) for doing like:
 if (time_now - calib->GetLastActivityTime() > TIME_THRESHOLD) {   // TIME_THRESHOLD is set by user
     calib->Disconnect();   // Really closes connection from DB
@@ -91,9 +94,9 @@ auto data = calib->GetCalib(...);      // Connection is be reopened/opened
  3. Disconnect from DB
 
 ```C++
-calib->Disconnect();   // Really closes connection from DB
-auto data = calib->GetCalib(...);        // Here connection will be reopened/opened
-delete calib;          // RAII closes the connection too
+calib->Disconnect();               // Close connection with DB
+auto data = calib->GetCalib(...);  // Here connection will be reopened/opened
+delete calib;                      // RAII closes the connection too
 ```
 
 4. Check the connection and other handy functions
