@@ -104,33 +104,31 @@ calib->IsConnected();  // To check the connection status
 5. Using CalibrationGenerator to manage connections and their inactivity. (which automates calibration management)
 
 ```C++
-// CreateCalibration static method create calibration and connects to DB
-// Inactivity whould be treated as in 'manual' way
-auto calib = CalibrationGenerator::CreateCalibration("<connection string>",...)
-// now user responsible for dealing with calib 
-delete calib;  // in the end. 
-
-// Or one can create CalibrationGenerator class to manage calibrations manually
+// In this case the generator 
 CalibrationGenerator generator;
 auto calib = generator.MakeCalibration("<connection string>",...)
 
-// Automatically close inactive connections
-// Call UpdateInactivity() periodically to. CCDB doesn't have internal timer by itself. 
-// If CCDB disconnects and data is requested it autoreconnects
+// To automatically close inactive connections user can periodically
+// call UpdateInactivity() function. (CCDB doesn't utilize internal timer). 
 generator.UpdateInactivity();   // Call it periodically
 
+// If connection is closed, and data is requested after that, 
+// CCDB automatically reconnects to DB
+calib->GetCalib(<request>);  // <= OK, ccdb will reconnect
+
+
+// (!!!) In current implementation if CalibrationGenerator is used, 
+// do not not delete the connections manually
+auto calib = generator.MakeCalibration("<connection string>");
+delete calib;
+calib = generator.MakeCalibration("<SAME connection string>");  // Problem. Deleted pointer. 
+```
+
+```C++
 // You may control when CCDB disconnects:
 time_t GetMaxInactiveTime() const;
 void SetMaxInactiveTime(time_t val);  //if 0 inactivity isn't checked by UpdateInactivity 
-
-// (!!!) In current implementation if MakeCalibration is used, 
-// you'd better not delete the connections manually
-auto calib = generator.MakeCalibration("<connection string>");
-delete calib;
-calib = generator.MakeCalibration("<SAME connection string>");  // ERROR. Deleted pointer. 
-
 ```
-
 Connection class is made in the assumption of usage:
 
 1. *Intensive beginning, idle during event processing*.  In the beginning of work, analyzing software has an initialization phase. During this phase a lot of requests are made to DB. During event processing, the requests are rare or absent at all. 
