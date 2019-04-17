@@ -13,7 +13,8 @@
 The most essential [ccdb command](CCDB-CLI) is the main tool for CCDB management. To install and run it:
 
 ```bash
-> git clone git@github.com:JeffersonLab/ccdb.git ccdb
+> git clone git@github.com:JeffersonLab/ccdb.git ccdb  # or 
+# git clone https://github.com/JeffersonLab/ccdb.git   for https version
 > source ccdb/environment.bash
 
 # That's it! Check that it works
