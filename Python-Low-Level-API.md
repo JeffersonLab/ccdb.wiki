@@ -39,3 +39,5 @@ The API functions are collected in provider class. You can see them here:
 [$CCDB_HOME/python/ccdb/provider.py](https://github.com/JeffersonLab/ccdb/blob/master/python/ccdb/provider.py)
 
 (Links follow to GitHub pages of the files)
+
+## get_assignment_by_request
