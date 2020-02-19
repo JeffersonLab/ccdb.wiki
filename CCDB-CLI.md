@@ -149,7 +149,7 @@ Assuming that user is in interactive mode, one may categorize the commands:
 	> ls con*
 ```
 
-**Get information about objects**
+### Get information about objects
 
 * `info` - gets information about objects (use -v -r -d flags), see example 6.
 * `vers` - gets all versions of the table
@@ -157,10 +157,24 @@ Assuming that user is in interactive mode, one may categorize the commands:
 * `dump` - same as cat but dumps files to disk
 * `log` - see logs information
 
-**Manage objects**
+### Manage objects
 
 * `mkdir` - creates directory
 * `mktbl` - creates data table
 * `add` - adds data from text file to table
   (variation and runranges are created automatically by add command)
+
+### Deleting objects
+
+While CCDB discourages to delete anything. Instead, one can ***deprecate*** tables, directories or variations, which are old and not used anymore. Deprecation removes tables/directories from listings (e.g. ls command) but if old code will request the constants, they will be available. 
+
+There are still cases, when removing something might be required:
+
+- It is possible to make a typo/mistake when creating a table/variation
+- On early development stage (introducing new constants and writing code, that uses it) it might be beneficial to  recreate something (e.g. a table with different set of rows). CCDB warning: this already might lead to trouble(!) but in many cases with playground SQL it is OK. 
+- For all other cases deletion is highly not recommended! Treat CCDB as a logbook - calibration data logbook. But still removing stuff is technically possible. 
+
+***rm*** - command shell be used with common flags `-d`, `-t`, `-v`, `-a` to remove a directory, table, variation or assignment. 
+
+> Directory/table/variation must be empty to be removed. Which means, one has to first delete all assignments from table to remove table, remove all tables to remove a directory, etc. 
 
