@@ -11,7 +11,7 @@ ccdb -c "mysql://john@localhost:999" ls /TOF/params
 
 1. `-c` "mysql://john@localhost" - is `ccdb` global argument, which sets the [connection string](Concepts-illustrated#connection-strings). 
 2. `ls` - is a ccdb command which (like a POSIX ls) prints a list of directories and tables belonging to `/TOF/params`
-3  `/TOF/params` is an argument of the `ls` command. 
+3. `/TOF/params` is an argument of the `ls` command. 
 <br>
 
 
