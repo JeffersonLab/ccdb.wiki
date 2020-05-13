@@ -35,7 +35,7 @@ CCDB C++ library consists of separate levels (see fig. \ref{pic:cpp_api_levels})
 
 ## TL;DR; User API
 
-```
+```c++
 // In this case the generator can automatically determine 
 // if it is MySQL or SQLite depending on the connection string
 // Parameters:
