@@ -43,7 +43,7 @@ CCDB C++ library consists of separate levels (see fig. \ref{pic:cpp_api_levels})
 //   run
 //   variation
 //   time = 0   // 0 = now
-// Example is for run 1500, default variation without time filtration:
+// Example is for run 1500, default variation using the latest constants:
 CalibrationGenerator generator;
 auto calib = generator.MakeCalibration("mysql://...", 1500, "default", 0))
 
