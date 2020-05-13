@@ -33,6 +33,30 @@ CCDB C++ library consists of separate levels (see fig. \ref{pic:cpp_api_levels})
 
 <br>
 
+## TL;DR; User API
+
+```
+// In this case the generator can automatically determine 
+// if it is MySQL or SQLite depending on the connection string
+// Parameters:
+//   connectionString
+//   run
+//   variation
+//   time = 0   // 0 = now
+// Example is for run 1500, default variation without time filtration:
+CalibrationGenerator generator;
+auto calib = generator.MakeCalibration("mysql://...", 1500, "default", 0))
+
+// CCDB automatically reconnects to DB
+calib->GetCalib("/constants/path"); 
+
+// (!!!) In current implementation if CalibrationGenerator::MakeCalibration
+// is used, do not not delete the connections manually (with delete)
+auto calib = generator.MakeCalibration("<connection string>");
+delete calib;  // <== DON'T DO THIS
+calib = generator.MakeCalibration("<SAME connection string>");  // Problem. Deleted pointer. 
+```
+
 ## Connection to database
 
 [ccdb::Calibration class](https://github.com/JeffersonLab/ccdb/blob/master/include/CCDB/Calibration.h) is responsible for holding a connection with DB. 
