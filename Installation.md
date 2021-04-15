@@ -113,6 +113,7 @@ mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
 ```
      mysql -u root -p 
      CREATE USER ccdb_user;
+     CREATE SCHEMA IF NOT EXISTS `ccdb`;
      GRANT ALL PRIVILEGES ON ccdb.* TO 'ccdb_user'@'localhost';
      exit;
 ```
