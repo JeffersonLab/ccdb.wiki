@@ -24,10 +24,10 @@ You should be able now to run tests
 
 ```bash
 # general python tests - no MySQL
-python $CCDB_HOME/python/run_unit_tests.py
+python3 $CCDB_HOME/python/run_unit_tests.py
 
 # MySQL specific integration tests
-python $CCDB_HOME/python/tests/integ_test_provider_mysql.py
+python3 $CCDB_HOME/python/tests/integ_test_provider_mysql.py
 ```
 
 > Test database is the same as the main database. The python script just takes `$CCDB_HOME/sql/ccdb.myslq.sql` and renames `ccdb` to whatever test database name is (`ccdb_test` is the default). But it is recommended to use a separate database from the main one where it is easy and safe to recreate the structure and default values if anything goes wrong
@@ -37,7 +37,7 @@ python $CCDB_HOME/python/tests/integ_test_provider_mysql.py
 Unit tests look for two environment variables:
 
 1. `CCDB_TEST_MYSQL_CONNECTION`   
-    if not found `mysql://ccdb_user@127.0.0.1:3306/test_ccdb` is used
+    if not found `mysql://ccdb_user@localhost/ccdb_test` is used
 2. `CCDB_TEST_SQLITE_CONNECTION`  
     if not found `sqlite:///$CCDB_HOME/sql/ccdb.sqlite` is used
 
