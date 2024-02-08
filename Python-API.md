@@ -21,8 +21,8 @@ Why to use it? - If you ever wanted to create ccdb CLI commands programmatically
 **Procs:**
 
 * Almost the same as ccdb CLI. But you get exceptions directly and you don't have to use subprocess
-* Documentation from ccdb command works here too
-* It is safe as ccdb command
+* Documentation from ccdb CLI is valid for this API
+* It is as safe in terms of DB integrity as ccdb CLI
 
 **Cons:**
 * You don't get results as python objects. (So, in example, you can't read table names and do `for` on them)
@@ -36,7 +36,9 @@ The code looks like this:
      print(table.name)
 ```
 
-It is called "Low-level" to highlight that it becomes possible to screw up data using this API. Still, if you just read data, you can't screw up anything.
+It is called "Low-level" to highlight that it becomes possible to screw up DB integrity using this API. 
+Still, if you just read data, you can't screw up anything. And if you follow the examples with writing to DB
+it is relatively save too. 
 
 Why to use it? - You work directly with python objects that represent CCDB structure. You can iterate them, go from one to another through hierarchy, etc. Also you can add custom data here, massively change or delete data, etc. 
 
