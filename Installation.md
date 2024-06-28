@@ -96,19 +96,17 @@ MySQL, a fully-functional database system, was envisioned in the original design
 MySQL
 -----
  
- (!) SKIP this step if you are NOT going to install a MySQL CCDB database on YOUR server.
+> **(!) SKIP this step if you are NOT going to install a MySQL CCDB database on YOUR server.**
+> Usually it is not needed for users. Even if one needs to evaluate CCDB package, open for read MySQL JLab servers (e.g. hallddb) and SQLite for write operations may be used instead
 
- If you would like to install a MySQL database on the local machine, you need to create the database first. By default it is called ccdb. The SQL commands in $CCDB_HOME/sql/ccdb.mysql.sql will generate a schema for you. A MySQL-Workbench project with the correct MySQL schema, ccdb_eer_diagram.mwb, is located in the same directory.
-<!--- got to here --->
+ If you would like to install a MySQL database on the local machine, you need to create the database first. By default it is called `ccdb`. Then use `ccdb db init` command to initialize the database.
 
 ```
 mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
 ```
  
- By default CCDB tries to connect by using 'ccdb_user' user name with no password 
- So one might whant to create such user. 
- 
- To create the user for development purposes use sql command like this
+By default CCDB tries to connect by using 'ccdb_user' user name with no password 
+To create the user and the database: 
 
 ```
      mysql -u root -p 
@@ -118,12 +116,23 @@ mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
      exit;
 ```
 
- Adjust mysql configuration *max_allowed_packet* for bigger value i.e 32M in order
+Now with the database created, you can call `ccdb db init` to create tables and fill some default values: 
+
+```bash
+ccdb db init
+# You will need to add `init-i-am-sure` flag. Just follow the promt
+```
+
+You might need to adjust mysql configuration *max_allowed_packet* for bigger value i.e 32M in order
 to be able to get large data tables from CCDB, set <br/>```max_allowed_packet=32M```<br/>
-to [mysqld] section of /etc/my.cnf
+to `[mysqld]` section of `/etc/my.cnf`
   
-  if you don't have /etc/my.cnf in your system yet, create one and add [mysqld] in the 
-  beginning.
+if you don't have `/etc/my.cnf` in your system yet, create one and add `[mysqld]` in the beginning.
+
+More on MySQL database: 
+
+- How to make a copy of MySQL database to your local server is in [Development](Develop-CCDB) section
+- A [MySQL-Workbench](https://www.mysql.com/products/workbench/) project with the correct MySQL schema: [ccdb_eer_diagram.mwb](https://github.com/JeffersonLab/ccdb/blob/v2-main/sql/ccdb_eer_diagram.mwb), is located in sql.
 
 
 <br><br> 
