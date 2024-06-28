@@ -61,7 +61,23 @@ There is a helpful script that allows to re/create the test database contents
 ```
 
 
+## Convert MySQL to SQLite
 
+> Newer, simpler to use projects for conversion of MySQL to SQLite are there such as [python mysql-to-sqlite3](https://github.com/techouse/mysql-to-sqlite3)
+
+CCDB repository ships [mysql2sqlite](https://github.com/JeffersonLab/ccdb/blob/v2-main/scripts/mysql2sqlite/mysql2sqlite) (# Authors: @esperlu, @artemyk, @gkuenning, @dumblob) that is used for conversion of HallD CCDB instance. The script takes MySQL flavored SQL file and converts it to SQLite flavored syntax. Taking HallD CCDB database as an example, here are the complete steps to convert the database: 
+
+
+```bash
+# use standard mysqldump to read MySQL database into a file with SQL queries. 
+mysqldump -u ccdb_user -h hallddb.jlab.org ccdb > dump.mysql.sql
+
+# convert MySQL flavored SQL to SQLite flavored
+mysql2sqlite dump.mysql.sql > dump.sqlite3.sql
+
+# Create DB out of SQL file
+sqlite3 ccdb.sqlite3.db < backup.sql
+```
 
 
 
