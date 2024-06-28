@@ -28,3 +28,4 @@
 11. [Utilities and helpful scripts](Utilities-and-helpful-scripts)  
 12. [Development](Develop-CCDB)
     * [Setup unit tests](Develop-CCDB#setup-unit-tests)
+    * [Convert MySQL to SQLite](Develop-CCDB#convert-mysql-to-sqlite)
