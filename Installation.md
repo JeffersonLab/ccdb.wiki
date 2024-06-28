@@ -109,7 +109,7 @@ By default CCDB tries to connect by using 'ccdb_user' user name with no password
 To create the user and the database: 
 
 ```
-     mysql -u root -p 
+> mysql -u root -p 
      CREATE USER ccdb_user;
      CREATE SCHEMA IF NOT EXISTS `ccdb`;
      GRANT ALL PRIVILEGES ON ccdb.* TO 'ccdb_user'@'localhost';
