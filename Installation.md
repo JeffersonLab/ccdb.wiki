@@ -99,13 +99,7 @@ MySQL
 > **(!) SKIP this step if you are NOT going to install a MySQL CCDB database on YOUR server.**
 > Usually it is not needed for users. Even if one needs to evaluate CCDB package, open for read MySQL JLab servers (e.g. hallddb) and SQLite for write operations may be used instead
 
- If you would like to install a MySQL database on the local machine, you need to create the database first. By default it is called `ccdb`. Then use `ccdb db init` command to initialize the database.
-
-```
-mysql -u root -p <$CCDB_HOME/sql/ccdb.mysql.sql
-```
- 
-By default CCDB tries to connect by using 'ccdb_user' user name with no password 
+ If you would like to install a MySQL database on the local machine, you need to create the database first. By default it is called `ccdb`. Then use `ccdb db init` command to initialize the database. By default CCDB tries to connect by using 'ccdb_user' user name with no password 
 To create the user and the database: 
 
 ```
