@@ -67,14 +67,19 @@ If nothing is given by `-c` or `CCDB_CONNECTION`, then ```mysql://ccdb_user@loca
 
 ## Help system 
 
-`ccdb` is designed to be a self descriptive. By using 'help' 'usage' and 'example' commands 
-one could get all the commands and how to use them. 
+`ccdb` is designed to be a self descriptive. By using `help` command
+one could get all the commands and how to use them. For historical reasons
+`ccdb --help` or `ccdb command --help` will not work, use `ccdb help command`
 
-By using 'howto' command one could get tutorials for typical situations. 
+```bash
+ccdb help        # List of existing commands and ccdb help
+ccdb help cat    # Help for `cat` command
+ccdb --help      # <= will not work
+ccdb cat --help  # <= will not work or not how expected
+```
 
 <br>
 <br>
-
 
 
 ## Commands
@@ -102,11 +107,13 @@ ccdb -i
 > info -d /TOF                                             (2)
 > info -t /TOF/params                                      (3)
 > info /TOF/params                                         (4)
+> dump -a 2                                                (5)
 ```
 1. Get information about "default" variation
 2. Get information about "/TOF" directory.
 3. Get information about "/TOF/params" type table
 4. By default '*info*' treat non flag argument as a name of a table. 
+5. Return a content of table with assignment db ID=2 (obtained by vers command)
 
 
 ### Commands overview
@@ -129,6 +136,7 @@ This table is printed if one executes "ccdb help"
 |  cat     |   Cat             |   Show assignment data by ID
 |  ls      |   List            |   List objects in a given directory
 |  log     |   Log             |   Get CCDB changes log
+|  db      |   DataBase        |   Data Base management commands
 
 Assuming that user is in interactive mode, one may categorize the commands:
 
