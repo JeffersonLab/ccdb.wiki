@@ -73,7 +73,7 @@ CCDB repository ships an old [mysql2sqlite](https://github.com/JeffersonLab/ccdb
 mysqldump -u ccdb_user -h hallddb.jlab.org ccdb > dump.mysql.sql
 
 # convert MySQL flavored SQL to SQLite flavored SQL via mysql2sqlite 
-mysql2sqlite dump.mysql.sql > dump.sqlite3.sql
+./mysql2sqlite dump.mysql.sql > dump.sqlite3.sql
 
 # Create DB out of SQL file
 sqlite3 ccdb.sqlite3.db < backup.sql
