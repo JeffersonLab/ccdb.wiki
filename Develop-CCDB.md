@@ -1,38 +1,19 @@
-For CCDB development one has to setup a database to have units tests running. There is a script that fills tables for a test database, but one needs to first create a schema (`ccdb_test` by default), and set proper privileges to use it:
+# Development hints
 
-```bash
-mysql -u root -p 
-```
 
-```sql
--- If ccdb_user is not created yet
-CREATE USER 'ccdb_user'@'localhost';
+## Tools: 
 
-CREATE SCHEMA IF NOT EXISTS `ccdb_test`;
-GRANT ALL PRIVILEGES ON ccdb_test.* TO 'ccdb_user'@'localhost';
-```
+- Running [$CCDB_HOME/python/ccdbcmd.py](https://github.com/JeffersonLab/ccdb/blob/v2-main/python/ccdbcmd.py) is the same as running `ccdb` command. This might be helpful for debugging, IDEs setup, etc:
+   ```
+   # same as > ccdb
+   python3 $CCDB_HOME/python/ccdbcmd.py
+   ```
 
-Now you can use a tiny python wrapper that helps to create/recreate test database contents. This command may be used in future to recreate the test DB contents if the DB structure is screwed up by tests
-
-```bash
-python3 $CCDB_HOME/python/tests/helper.py --rmysql
-```
-
-Running this command without flags will show the CCDB tests setup variables
-
-You should be able now to run tests 
-
-```bash
-# general python tests - no MySQL
-python3 $CCDB_HOME/python/run_unit_tests.py
-
-# MySQL specific integration tests
-python3 $CCDB_HOME/python/tests/integ_test_provider_mysql.py
-```
-
-> Test database is the same as the main database. The python script just takes `$CCDB_HOME/sql/ccdb.myslq.sql` and renames `ccdb` to whatever test database name is (`ccdb_test` is the default). But it is recommended to use a separate database from the main one where it is easy and safe to recreate the structure and default values if anything goes wrong
+- Running [$CCDB_HOME/python/ccdbweb.py](https://github.com/JeffersonLab/ccdb/blob/v2-main/python/ccdbweb.py) will start web-site or GUI for CCDB with your local setup
 
 ## Tests organization
+
+Setting up unit tests:
 
 Unit tests look for two environment variables:
 
@@ -57,11 +38,50 @@ mysql -u root -p -e "GRANT ALL PRIVILEGES ON ccdb_test.* TO 'ccdb_user'@'localho
 There is a helpful script that allows to re/create the test database contents
 
 ```bash
-> python $CCDB_HOME/python/tests/helper.py --rmysql
+> ccdb db init
+```
+
+## MySQL and SQLite databases
+
+- The main true source of MySQL database schema is [MySQL-Workbench](https://www.mysql.com/products/workbench/) project: [ccdb_eer_diagram.mwb](https://github.com/JeffersonLab/ccdb/blob/v2-main/sql/ccdb_eer_diagram.mwb). Every change of database layout is first made here, then propagated to scripts and SQLite. 
+- Python `ccdb` library has SQL scripts embedded in (python/ccdb/sql)[https://github.com/JeffersonLab/ccdb/tree/v2-main/python/ccdb/sql) directory. After `ccdb_eer_diagram.mwb` change they must synchronized there too (not ideal, make it better?) 
+- There are SQL scripts in sql directory, but they are obsolete and will gone with future versions
+ 
+
+### Upgrade CCDB database schema
+
+To check current schema: 
+
+```
+# Make sure your CCDB_CONNECTION set to the correct db or use -c flag
+ccdb db
+
+# or
+ccdb -c mysql://ccdb_user@hallddb.jlab.org/ccdb db
+```
+
+To update (NEVER DO ON PRODUCTION SERVER WITHOUT PRIOR PROPER CHECKS): 
+
+```
+ccdb db update
+# follow the promt
+```
+
+### Copy MySQL to local machine
+
+If you have a local running MySQL and you would like to copy experiment running CCDB version to your local machine: 
+(If local MySQL is not yet created, follow [MySQL installation instruction](https://github.com/JeffersonLab/ccdb/wiki/Installation#mysql))
+
+```bash
+# 1. Make a dump of production MySQL database: 
+mysqldump -u ccdb_user -h hallddb.jlab.org ccdb > dump.mysql.sql
+
+# 2. Import the database:
+mysql -u ccdb_user -h localhost ccdb < dump.mysql.sql
 ```
 
 
-## Convert MySQL to SQLite
+### Convert MySQL to SQLite
 
 > Newer, simpler to use projects for conversion of MySQL to SQLite are there such as [python mysql-to-sqlite3](https://github.com/techouse/mysql-to-sqlite3)
 
