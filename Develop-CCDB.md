@@ -90,7 +90,7 @@ CCDB repository ships an old [mysql2sqlite](https://github.com/JeffersonLab/ccdb
 
 ```bash
 # use standard mysqldump to read MySQL database into a file with SQL queries. 
-mysqldump -u ccdb_user -h hallddb.jlab.org ccdb > dump.mysql.sql
+mysqldump --skip-tz-utc -u ccdb_user -h hallddb.jlab.org ccdb > dump.mysql.sql
 
 # convert MySQL flavored SQL to SQLite flavored SQL via mysql2sqlite 
 ./mysql2sqlite dump.mysql.sql > dump.sqlite3.sql
@@ -99,5 +99,5 @@ mysqldump -u ccdb_user -h hallddb.jlab.org ccdb > dump.mysql.sql
 sqlite3 ccdb.sqlite3.db < backup.sql
 ```
 
-
+> `mysqldump` converts times to UTC by default (see [#100](https://github.com/JeffersonLab/ccdb/issues/100)), without `--skip-tz-utc` it would lead to a shift in time between mysql and sqlite (at least when using the scripts above)
 
